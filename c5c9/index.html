@@ -298,6 +298,11 @@ html, body { overflow-x: hidden; max-width: 100%; }
 .arr .note { margin-top: 18px; padding: 12px 16px; background: var(--soft); font-size: 13.5px; line-height: 1.7; color: var(--body); display: flex; gap: 12px; align-items: baseline; }
 .arr .note .tag { flex: none; }
 .sch .note { margin-top: 14px; font-size: 12.5px; letter-spacing: .04em; color: var(--mid); }
+
+/* etravel guide link */
+.sec dd .guide { display: flex; width: fit-content; align-items: center; gap: 8px; margin-top: 10px; padding: 8px 14px; background: var(--ink); color: var(--bg); font-weight: 700; font-size: 13px; letter-spacing: .04em; text-decoration: none; }
+.sec dd .guide span { color: var(--acc); font-weight: 700; }
+.sec dd .guide:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="chip" viewBox="0 0 100 100">
@@ -525,7 +530,7 @@ html, body { overflow-x: hidden; max-width: 100%; }
         <h2>出入国・手続きの必須事項<small>Immigration</small></h2>
         <dl>
           <div><dt>パスポート残存期間</dt><dd>滞在日数＋6ヶ月以上が必要。今一度ご確認ください。</dd></div>
-          <div><dt>eTravel 登録（必須）</dt><dd>出発 72 時間前から登録可。前日までに済ませ QR コードをスマホ保存（無料・偽サイト注意）。</dd></div>
+          <div><dt>eTravel 登録（必須）</dt><dd>出発 72 時間前から登録可。前日までに済ませ QR コードをスマホ保存（無料・偽サイト注意）。<a class="guide" href="https://plain-noodle-6ad.notion.site/eTravel-35b0d092c36f80498a91e32ba590e8fe" target="_blank" rel="noopener">eTravel 登録手順を見る<span aria-hidden="true">→</span></a></dd></div>
           <div><dt>復路航空券</dt><dd>入国審査で帰国便の提示を求められます。E チケット控えをすぐ出せるように。</dd></div>
         </dl></div></section>
       <section class="sec"><div class="n cond">2</div><div>
