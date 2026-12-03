@@ -303,6 +303,10 @@ html, body { overflow-x: hidden; max-width: 100%; }
 .sec dd .guide { display: flex; width: fit-content; align-items: center; gap: 8px; margin-top: 10px; padding: 8px 14px; background: var(--ink); color: var(--bg); font-weight: 700; font-size: 13px; letter-spacing: .04em; text-decoration: none; }
 .sec dd .guide span { color: var(--acc); font-weight: 700; }
 .sec dd .guide:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+
+/* program trailer */
+.pg .pv { margin: 0 0 20px; background: #000; }
+.pg .pv video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; }
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="chip" viewBox="0 0 100 100">
@@ -485,6 +489,7 @@ html, body { overflow-x: hidden; max-width: 100%; }
 
   <section class="pg">
     <div class="ph"><h2>研修の内容</h2><span class="tag">Program</span></div>
+    <div class="pv"><video controls playsinline preload="none" poster="/media/program/trailer.jpg"><source src="/media/program/trailer.mp4" type="video/mp4"></video></div>
     <ol>
       <li><span class="n">1</span><b>カジノ業界の構造</b><small>Industry Structure</small></li>
       <li><span class="n">2</span><b>バカラ体験（ルール説明）</b><small>Baccarat — Play &amp; Rules</small></li>
