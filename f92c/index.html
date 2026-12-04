@@ -309,6 +309,9 @@ html, body { overflow-x: hidden; max-width: 100%; }
 .pg .pv video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; }
 .pg li p { margin: 12px 0 0; font-size: 13.5px; line-height: 1.85; color: var(--body); }
 .pg .pre { margin: -4px 0 18px; font-weight: 500; font-size: 15px; line-height: 1.8; letter-spacing: .02em; color: var(--ink); }
+.pg .prebtn { display: flex; width: fit-content; align-items: center; gap: 8px; margin: -6px 0 20px; padding: 10px 16px; background: var(--ink); color: var(--bg); font-weight: 700; font-size: 14px; letter-spacing: .04em; text-decoration: none; }
+.pg .prebtn span { color: var(--acc); }
+.pg .prebtn:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
 /* theme-v:start */
 /* One continuous black page: no cards, no boxed backgrounds. Sections are set apart by space and a thin falling line. */
 :root, :root:not([data-theme="light"]), :root[data-theme="dark"] {
@@ -440,7 +443,8 @@ body { background: #000; color: var(--ink); font-family: var(--serif); font-weig
 .mf .kick b { font-size: clamp(22px, 6.4vw, 44px); }
 
 /* program */
-.pg .pre { text-align: center; margin: -8px 0 22px; }
+.pg .pre { text-align: center; margin: -8px 0 16px; }
+.pg .prebtn { margin: 0 auto 26px; padding: 10px 22px; background: none; color: var(--ink); border: 1px solid rgba(255,255,255,.45); border-radius: 999px; font-weight: 600; }
 .pg .pv { border-radius: 3px; overflow: hidden; }
 .pg ol { display: block; border-top: 1px solid var(--hair); }
 .pg li { display: grid; grid-template-columns: 50px 1fr; column-gap: 6px; padding: 22px 0 24px; background: none; border-radius: 0; border-bottom: 1px solid var(--hair); }
@@ -768,6 +772,7 @@ body { background: #000; color: var(--ink); font-family: var(--serif); font-weig
   <section class="pg">
     <div class="ph"><h2>研修の内容</h2><span class="tag">Program</span></div>
     <p class="pre">VERION の研修サイトを事前にご登録の上、動画をご視聴下さい。</p>
+    <a class="prebtn" href="https://partners.verion-japan.co.jp/login" target="_blank" rel="noopener">研修サイトを開く<span>→</span></a>
     <div class="pv"><video controls playsinline preload="none" poster="/media/program/trailer.jpg"><source src="/media/program/trailer.mp4" type="video/mp4"></video></div>
     <ol>
       <li><span class="n">1</span><b>カジノ産業について</b><small>The Casino Industry</small><p>5000年続く賭けの歴史から、ラスベガス、マカオ、シンガポール、マニラ、そして2030年に開業予定の大阪IRまで。世界のカジノがどう生まれ、どこへ向かっているのかを、ひとつの産業として見渡します。</p></li>

@@ -309,6 +309,9 @@ html, body { overflow-x: hidden; max-width: 100%; }
 .pg .pv video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; }
 .pg li p { margin: 12px 0 0; font-size: 13.5px; line-height: 1.85; color: var(--body); }
 .pg .pre { margin: -4px 0 18px; font-weight: 500; font-size: 15px; line-height: 1.8; letter-spacing: .02em; color: var(--ink); }
+.pg .prebtn { display: flex; width: fit-content; align-items: center; gap: 8px; margin: -6px 0 20px; padding: 10px 16px; background: var(--ink); color: var(--bg); font-weight: 700; font-size: 14px; letter-spacing: .04em; text-decoration: none; }
+.pg .prebtn span { color: var(--acc); }
+.pg .prebtn:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="chip" viewBox="0 0 100 100">
@@ -492,6 +495,7 @@ html, body { overflow-x: hidden; max-width: 100%; }
   <section class="pg">
     <div class="ph"><h2>研修の内容</h2><span class="tag">Program</span></div>
     <p class="pre">VERION の研修サイトを事前にご登録の上、動画をご視聴下さい。</p>
+    <a class="prebtn" href="https://partners.verion-japan.co.jp/login" target="_blank" rel="noopener">研修サイトを開く<span>→</span></a>
     <div class="pv"><video controls playsinline preload="none" poster="/media/program/trailer.jpg"><source src="/media/program/trailer.mp4" type="video/mp4"></video></div>
     <ol>
       <li><span class="n">1</span><b>カジノ産業について</b><small>The Casino Industry</small><p>5000年続く賭けの歴史から、ラスベガス、マカオ、シンガポール、マニラ、そして2030年に開業予定の大阪IRまで。世界のカジノがどう生まれ、どこへ向かっているのかを、ひとつの産業として見渡します。</p></li>
