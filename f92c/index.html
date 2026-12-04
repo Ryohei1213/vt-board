@@ -341,9 +341,11 @@ body { background: #000; color: var(--ink); font-family: var(--serif); font-weig
 
 /* the V is assembled piece by piece */
 @media (prefers-reduced-motion: no-preference) {
-  .kv-sun, .kv-b, .kv-bits, .kv-card, .kv-die, .kv-chip, .kv-pass, .kv-label { transform-box: fill-box; transform-origin: center; }
+  .kv-sun, .kv-ph, .kv-tyo, .kv-b, .kv-bits, .kv-card, .kv-die, .kv-chip, .kv-pass, .kv-label { transform-box: fill-box; transform-origin: center; }
   .kv-base { animation: kvfade 1.2s ease .1s both; }
   .kv-sun { animation: kvpop .9s cubic-bezier(.3,1.4,.4,1) .15s both; }
+  .kv-tyo { animation: kvfade .6s ease .7s both; }
+  .kv-ph { animation: kvpop .9s cubic-bezier(.3,1.4,.4,1) .35s both; }
   .kv-b { animation: .75s cubic-bezier(.2,.8,.2,1) both; }
   .kv-b.b1, .kv-b.b3, .kv-b.b5, .kv-b.b7 { animation-name: kvfromL; }
   .kv-b.b2, .kv-b.b4, .kv-b.b6, .kv-b.b8 { animation-name: kvfromR; }
@@ -520,15 +522,17 @@ body { background: #000; color: var(--ink); font-family: var(--serif); font-weig
 
   <!-- sun and orbit -->
   <circle class="kv-sun" cx="108" cy="128" r="84" fill="#E62E1B"/>
-  <path id="kvOrbit" d="M70 232 C40 70 380 -10 468 96 C520 160 500 250 598 300" fill="none" stroke="#E62E1B" stroke-width="1.8"/>
+  <text class="kv-tyo" x="70" y="112" text-anchor="middle" font-family="'Barlow Condensed','Avenir Next Condensed',sans-serif" font-weight="800" font-size="22" fill="#fff" letter-spacing="2.4">TYO</text>
+  <path id="kvOrbit" d="M70 84 C190 -2 480 -2 580 88 C630 142 624 222 590 276" fill="none" stroke="#E62E1B" stroke-width="1.8"/>
   <path d="M96 250 C120 120 300 60 420 70" fill="none" stroke="#F5C63C" stroke-width="1.4"/>
   <g class="kv-plane"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" fill="#fff" transform="translate(-12 -12) rotate(90 12 12) scale(1.25)"/>
     <animateMotion dur="9s" repeatCount="indefinite" rotate="auto" keyPoints="0;1" keyTimes="0;1" calcMode="linear"><mpath href="#kvOrbit"/></animateMotion></g>
 
-  <!-- loose paper pieces behind the V -->
+<g class="kv-ph"><g transform="translate(584 322)" fill="#F5C63C"><polygon points="-6,-25 0,-46 6,-25" transform="rotate(0)"/><polygon points="-6,-25 0,-46 6,-25" transform="rotate(45)"/><polygon points="-6,-25 0,-46 6,-25" transform="rotate(90)"/><polygon points="-6,-25 0,-46 6,-25" transform="rotate(135)"/><polygon points="-6,-25 0,-46 6,-25" transform="rotate(180)"/><polygon points="-6,-25 0,-46 6,-25" transform="rotate(225)"/><polygon points="-6,-25 0,-46 6,-25" transform="rotate(270)"/><polygon points="-6,-25 0,-46 6,-25" transform="rotate(315)"/><circle r="20"/><polygon points="-44.0,-47.5 -42.1,-42.5 -36.9,-42.3 -41.0,-39.0 -39.6,-33.9 -44.0,-36.9 -48.4,-33.9 -47.0,-39.0 -51.1,-42.3 -45.9,-42.5"/><polygon points="40.0,-53.5 41.9,-48.5 47.1,-48.3 43.0,-45.0 44.4,-39.9 40.0,-42.9 35.6,-39.9 37.0,-45.0 32.9,-48.3 38.1,-48.5"/><polygon points="-40.0,42.5 -38.1,47.5 -32.9,47.7 -37.0,51.0 -35.6,56.1 -40.0,53.1 -44.4,56.1 -43.0,51.0 -47.1,47.7 -41.9,47.5"/><text x="2" y="76" text-anchor="middle" font-family="'Barlow Condensed','Avenir Next Condensed',sans-serif" font-weight="800" font-size="22" fill="#fff" letter-spacing="2.4">MNL</text></g></g>
+  <!-- loose paper pieces -->
   <g class="kv-bits"><polygon points="26,338 98,316 104,338 32,360" fill="#F5C63C"/>
   <polygon points="16,486 60,472 64,490 20,504" fill="#39B7C8"/>
-  <polygon points="566,694 606,682 610,700 570,712" fill="#E62E1B"/>
+  <polygon points="26,696 66,684 70,702 30,714" fill="#E62E1B"/>
   <polygon points="268,96 296,88 300,104 272,112" fill="#39B7C8"/>
   <polygon points="598,470 618,452 628,478" fill="#F5C63C"/>
   <circle cx="40" cy="624" r="7" fill="#F5C63C"/></g>
@@ -577,7 +581,7 @@ body { background: #000; color: var(--ink); font-family: var(--serif); font-weig
   </g></g>
 
   <!-- die -->
-  <g class="kv-die" filter="url(#kvSh)"><g transform="translate(580 384) rotate(12) scale(.9)">
+  <g class="kv-die" filter="url(#kvSh)"><g transform="translate(590 664) rotate(12) scale(.9)">
     <polygon points="0,-34 30,-17 0,0 -30,-17" fill="#FF5A47"/>
     <polygon points="-30,-17 0,0 0,34 -30,17" fill="#E62E1B"/>
     <polygon points="30,-17 0,0 0,34 30,17" fill="#B81E10"/>
