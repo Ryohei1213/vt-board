@@ -22,7 +22,7 @@
 <link rel="canonical" href="https://verion-gaming.jp/f92c/">
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<meta name="theme-color" content="#F1F0ED">
+<meta name="theme-color" content="#000000">
 <style>html{color-scheme:light dark}img{max-width:100%}</style>
 </head><body>
 <title>後藤翔一 様 出発ボード</title>
@@ -310,61 +310,63 @@ html, body { overflow-x: hidden; max-width: 100%; }
 .pg li p { margin: 12px 0 0; font-size: 13.5px; line-height: 1.85; color: var(--body); }
 .pg .pre { margin: -4px 0 18px; font-weight: 500; font-size: 15px; line-height: 1.8; letter-spacing: .02em; color: var(--ink); }
 /* theme-v:start */
-:root {
-  --bg: #F1F0ED; --card: #FFFFFF; --ink: #0A0A0C; --body: #33353B; --mid: #84868D; --rule: #0A0A0C; --hair: #E5E3DE;
-  --panel: #000000; --panel-ink: #FFFFFF; --panel-hair: rgba(255,255,255,.16); --panel-tag: #E9C46A;
-  --soft: #F4F2ED; --acc: #E62E1B; --check: #E62E1B; --okada: #98117F;
-  --shadow: 0 1px 2px rgba(10,10,12,.05), 0 14px 36px rgba(10,10,12,.08);
-  --card-face: #FFFFFF; --card-ink: #0A0A0C;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #060607; --card: #151517; --ink: #F4F2EC; --body: #CBC9C3; --mid: #8E9096; --rule: #F4F2EC; --hair: #2B2C30;
-    --panel: #000000; --panel-ink: #FFFFFF; --panel-hair: rgba(255,255,255,.16); --panel-tag: #E9C46A;
-    --soft: #1D1D20; --acc: #FF4B37; --check: #FF4B37; --okada: #D45FC0;
-    --shadow: 0 0 0 1px rgba(255,255,255,.07);
-    --card-face: #F4F2EC; --card-ink: #0A0A0C;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #060607; --card: #151517; --ink: #F4F2EC; --body: #CBC9C3; --mid: #8E9096; --rule: #F4F2EC; --hair: #2B2C30;
-  --panel: #000000; --panel-ink: #FFFFFF; --panel-hair: rgba(255,255,255,.16); --panel-tag: #E9C46A;
-  --soft: #1D1D20; --acc: #FF4B37; --check: #FF4B37; --okada: #D45FC0;
-  --shadow: 0 0 0 1px rgba(255,255,255,.07);
+/* One continuous black page: no cards, no boxed backgrounds. Sections are set apart by space and a thin falling line. */
+:root, :root:not([data-theme="light"]), :root[data-theme="dark"] {
+  --bg: #000000; --card: #000000; --ink: #F6F3EC; --body: rgba(246,243,236,.80); --mid: rgba(246,243,236,.52);
+  --rule: rgba(255,255,255,.30); --hair: rgba(255,255,255,.14);
+  --panel: transparent; --panel-ink: #F6F3EC; --panel-hair: rgba(255,255,255,.14); --panel-tag: #D9B45A;
+  --soft: transparent; --acc: #FF4631; --check: #FF4631; --okada: #DC6BCB; --gold: #D9B45A;
   --card-face: #F4F2EC; --card-ink: #0A0A0C;
+  --serif: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
 }
-:root { --r: 26px; --serif: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif; }
-body { background: var(--bg); }
-.wrap { max-width: 720px; padding: 14px 14px 64px; }
-@media (min-width: 641px) { .wrap { padding: 32px 24px 80px; } }
+html { background: #000; }
+body { background: #000; color: var(--ink); font-family: var(--serif); font-weight: 500; }
+.wrap { max-width: 640px; padding: 0 22px 72px; }
+.tag { color: var(--gold); }
+.deco .chip-k { fill: #2A2A2F; }
 
 /* first view */
-.fv { background: var(--card); border-radius: 32px; padding: 12px 12px 28px; box-shadow: var(--shadow); text-align: center; }
-.fv-art { background: #000; border-radius: 22px; padding: 10px 6px; overflow: hidden; }
-.fv-art .kv { display: block; width: min(100%, 470px); height: auto; margin: 0 auto; overflow: visible; }
-.fv h1 { margin: 22px 0 0; font-family: var(--serif); font-weight: 700; font-size: clamp(20px, 6.2vw, 38px); line-height: 1.3; letter-spacing: .04em; white-space: nowrap; color: var(--ink); }
+.fv { text-align: center; padding-top: 6px; }
+.fv-art { margin: 0 -16px; }
+.fv-art .kv { display: block; width: min(100%, 540px); height: auto; margin: 0 auto; overflow: visible; }
+.fv h1 { margin: 2px 0 0; font-family: var(--serif); font-weight: 700; font-size: clamp(20px, 6.2vw, 38px); line-height: 1.3; letter-spacing: .04em; white-space: nowrap; color: var(--ink); }
 .fv .sun { display: block; width: 9px; height: 9px; margin: 16px auto 0; border-radius: 50%; background: var(--acc); }
 .fv .by { margin: 14px 0 0; font-family: "Barlow", "Avenir Next", sans-serif; font-weight: 600; text-transform: uppercase; line-height: 1.5; }
 .fv .by span { display: block; font-size: 10px; letter-spacing: .34em; color: var(--mid); }
 .fv .by b { display: block; margin-top: 4px; font-weight: 600; font-size: clamp(12px, 3.5vw, 14px); letter-spacing: .2em; color: var(--ink); }
 .fv .by b i { font-style: normal; color: var(--acc); }
+
+/* the V is assembled piece by piece */
 @media (prefers-reduced-motion: no-preference) {
-  .fv-art .kv { animation: fvin 1s cubic-bezier(.2,.8,.2,1) both; }
-  .kv-sun, .kv-card, .kv-die, .kv-chip, .kv-pass, .kv-label { transform-box: fill-box; transform-origin: center; }
-  .kv-sun { animation: kvpop .9s cubic-bezier(.3,1.4,.4,1) .1s both; }
-  .kv-pass { animation: kvleft .8s cubic-bezier(.2,.8,.2,1) .5s both; }
-  .kv-card.c1 { animation: kvdeal .8s cubic-bezier(.2,.8,.2,1) .6s both, kvfloat 5s ease-in-out 1.6s infinite alternate; }
-  .kv-card.c2 { animation: kvdeal .8s cubic-bezier(.2,.8,.2,1) .75s both, kvfloat 5.6s ease-in-out 1.9s infinite alternate; }
-  .kv-die { animation: kvdie .9s cubic-bezier(.3,1.4,.4,1) .95s both, kvfloat 4.4s ease-in-out 2s infinite alternate; }
-  .kv-label { animation: kvpop .6s cubic-bezier(.2,.8,.2,1) 1.05s both; }
-  .kv-chip.k1 { animation: kvdrop .6s cubic-bezier(.3,1.4,.4,1) 1.1s both; }
-  .kv-chip.k2 { animation: kvdrop .6s cubic-bezier(.3,1.4,.4,1) 1.22s both; }
-  .kv-chip.k3 { animation: kvdrop .6s cubic-bezier(.3,1.4,.4,1) 1.34s both; }
-  .fv h1 { animation: fvup .8s cubic-bezier(.2,.8,.2,1) .35s both; }
-  .fv .sun { animation: fvup .8s cubic-bezier(.2,.8,.2,1) .5s both; }
-  .fv .by { animation: fvup .8s cubic-bezier(.2,.8,.2,1) .6s both; }
+  .kv-sun, .kv-b, .kv-bits, .kv-card, .kv-die, .kv-chip, .kv-pass, .kv-label { transform-box: fill-box; transform-origin: center; }
+  .kv-base { animation: kvfade 1.2s ease .1s both; }
+  .kv-sun { animation: kvpop .9s cubic-bezier(.3,1.4,.4,1) .15s both; }
+  .kv-b { animation: .75s cubic-bezier(.2,.8,.2,1) both; }
+  .kv-b.b1, .kv-b.b3, .kv-b.b5, .kv-b.b7 { animation-name: kvfromL; }
+  .kv-b.b2, .kv-b.b4, .kv-b.b6, .kv-b.b8 { animation-name: kvfromR; }
+  .kv-b.b9 { animation-name: kvfromB; }
+  .kv-b.b1 { animation-delay: .55s; } .kv-b.b2 { animation-delay: .80s; } .kv-b.b3 { animation-delay: 1.05s; }
+  .kv-b.b4 { animation-delay: 1.30s; } .kv-b.b5 { animation-delay: 1.55s; } .kv-b.b6 { animation-delay: 1.80s; }
+  .kv-b.b7 { animation-delay: 2.05s; } .kv-b.b8 { animation-delay: 2.30s; } .kv-b.b9 { animation-delay: 2.55s; }
+  .kv-edge { animation: kvfade .6s ease 3.2s both; }
+  .kv-label { animation: kvpop .6s cubic-bezier(.2,.8,.2,1) 3.25s both; }
+  .kv-bits { animation: kvpop .7s cubic-bezier(.3,1.4,.4,1) 3.35s both; }
+  .kv-pass { animation: kvleft .8s cubic-bezier(.2,.8,.2,1) 3.45s both; }
+  .kv-card.c1 { animation: kvdeal .8s cubic-bezier(.2,.8,.2,1) 3.6s both, kvfloat 5s ease-in-out 4.6s infinite alternate; }
+  .kv-card.c2 { animation: kvdeal .8s cubic-bezier(.2,.8,.2,1) 3.75s both, kvfloat 5.6s ease-in-out 4.9s infinite alternate; }
+  .kv-die { animation: kvdie .9s cubic-bezier(.3,1.4,.4,1) 3.95s both, kvfloat 4.4s ease-in-out 5s infinite alternate; }
+  .kv-chip.k1 { animation: kvdrop .6s cubic-bezier(.3,1.4,.4,1) 4.05s both; }
+  .kv-chip.k2 { animation: kvdrop .6s cubic-bezier(.3,1.4,.4,1) 4.17s both; }
+  .kv-chip.k3 { animation: kvdrop .6s cubic-bezier(.3,1.4,.4,1) 4.29s both; }
+  .fv h1 { animation: fvup .9s cubic-bezier(.2,.8,.2,1) 3.3s both; }
+  .fv .sun { animation: fvup .9s cubic-bezier(.2,.8,.2,1) 3.5s both; }
+  .fv .by { animation: fvup .9s cubic-bezier(.2,.8,.2,1) 3.65s both; }
 }
-@keyframes fvin { from { opacity: 0; transform: translateY(16px) scale(.95); } to { opacity: 1; transform: none; } }
+@keyframes kvfade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes kvfromL { from { opacity: 0; transform: translate(-90px, -30px) rotate(-14deg); } to { opacity: 1; transform: none; } }
+@keyframes kvfromR { from { opacity: 0; transform: translate(90px, -30px) rotate(14deg); } to { opacity: 1; transform: none; } }
+@keyframes kvfromB { from { opacity: 0; transform: translateY(80px) rotate(6deg); } to { opacity: 1; transform: none; } }
+@keyframes fvup { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 @keyframes kvpop { from { opacity: 0; transform: scale(.7); } to { opacity: 1; transform: none; } }
 @keyframes kvleft { from { opacity: 0; transform: translateX(-40px); } to { opacity: 1; transform: none; } }
 @keyframes kvdeal { from { opacity: 0; transform: translate(50px, -40px) rotate(16deg); } to { opacity: 1; transform: none; } }
@@ -372,103 +374,114 @@ body { background: var(--bg); }
 @keyframes kvdrop { from { opacity: 0; transform: translateY(-40px) scale(.8); } to { opacity: 1; transform: none; } }
 @keyframes kvfloat { from { transform: translateY(0) rotate(0); } to { transform: translateY(-5px) rotate(-1.5deg); } }
 @media (prefers-reduced-motion: reduce) { .kv-plane { display: none; } }
-@keyframes fvup { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 
-/* shared card look */
-.hd, .arr, .pg, .sch, .main > div:first-child { background: var(--card); border-radius: var(--r); box-shadow: var(--shadow); }
-.arr, .pg, .sch { margin-top: 14px; padding: 24px 20px 22px; border-top: 0; }
-.arr h2, .pg h2, .sch h2, .chk-h h2 { font-family: var(--serif); font-weight: 700; letter-spacing: .05em; }
+/* section rhythm */
+.hd, .cd, .arr, .mf, .pg, .chk-h, .sch { background: none; border: 0; border-radius: 0; box-shadow: none; padding: 0; margin-top: 46px; }
+.hd::before, .arr::before, .mf::before, .pg::before, .chk-h::before, .sch::before {
+  content: ""; display: block; width: 1px; height: 54px; margin: 0 auto 30px; background: linear-gradient(to bottom, rgba(255,70,49,0), var(--acc)); }
+.arr .ah, .pg .ph { flex-direction: column-reverse; align-items: center; gap: 8px; margin-bottom: 26px; }
+.arr h2, .pg h2, .sch h2, .chk-h h2 { font-family: var(--serif); font-weight: 700; font-size: clamp(22px, 6vw, 28px); letter-spacing: .1em; line-height: 1.4; text-align: center; }
 
-/* name */
-.hd { margin-top: 14px; padding: 20px 22px !important; border-bottom: 0 !important; align-items: center; }
-.hd .venue .big { font-size: clamp(34px, 6vw, 48px); }
-@media (max-width: 640px) {
-  .hd { gap: 14px; }
-  .hd .venue { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-top: 14px; }
-  .hd .venue .big { font-size: 30px; line-height: 1; }
-  .hd .venue .big br { display: none; }
-  .hd .venue .sm { margin-top: 0; font-size: 12px; white-space: nowrap; }
-}
+/* invitation: name */
+.hd { display: block; text-align: center; padding: 0 !important; border-bottom: 0 !important; }
+.hero .who { justify-content: center; }
+.hero .name { font-family: var(--serif); font-weight: 600; font-size: clamp(30px, 8.6vw, 44px); letter-spacing: .04em; line-height: 1.2; text-align: center; }
+.hero .name .inv { display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 20px; padding-left: .4em; font-family: var(--serif); font-weight: 700; font-size: 18px; line-height: 1.3; letter-spacing: .4em; color: var(--ink); }
+.hero .name .inv::before, .hero .name .inv::after { content: ""; width: 30px; height: 1px; background: var(--gold); }
+.hero .name .inv::after { margin-left: -.4em; }
+.hero .name .dear { color: var(--gold); margin-bottom: 10px; padding-left: .3em; }
+.hd .venue { display: block; text-align: center; margin-top: 22px; padding: 0; border-top: 0; }
+.hd .venue .big { font-size: 30px; line-height: 1; white-space: nowrap; }
+.hd .venue .big br { display: none; }
+.hd .venue .sm { margin-top: 8px; font-family: "Barlow", "Avenir Next", sans-serif; font-weight: 500; font-size: 13px; letter-spacing: .16em; color: var(--body); }
 
-/* dark surfaces: countdown and manifesto */
-.cd, .mf {
-  --ink: #FFFFFF; --body: rgba(255,255,255,.80); --mid: rgba(255,255,255,.58); --rule: rgba(255,255,255,.34); --hair: rgba(255,255,255,.18);
-  --acc: #FF4631; --okada: #DC6BCB; --card-face: #F4F2EC; --card-ink: #0A0A0C;
-  background: #000; color: #fff; border-radius: var(--r); border-top: 0; margin-top: 14px;
-}
-.cd .deco .chip-k, .mf .deco .chip-k { fill: #2A2A2F; }
-.cd { padding: 24px 20px 22px; }
-.cd .lbl { font-weight: 500; font-size: 15px; }
+/* countdown */
+.cd { margin-top: 40px; }
+.cd .lbl { text-align: center; font-weight: 500; font-size: 15px; }
 .cd .lbl b { font-weight: 700; }
-.fl { border-width: 1px; border-radius: 16px; }
-.fl.now { border-color: var(--acc); }
+.cd .digits { justify-content: center; gap: 6px 10px; flex-wrap: nowrap; margin-top: 4px; }
+.cd .d b { font-size: clamp(40px, 12.4vw, 92px); }
+.cd .d span { font-size: clamp(11px, 3vw, 16px); letter-spacing: .04em; }
+.route { margin-top: 30px; }
 .route .track .end { border-radius: 50%; }
-.mf { padding: 30px 22px 26px; }
-.mf .h, .mf .lead, .mf .pull, .mf .kick b { font-family: var(--serif); font-weight: 700; }
-.mf .h .n { font-weight: 800; }
-.mf .ir { border-width: 1px; border-radius: 16px; }
-.mf .pull { border-left-width: 3px; }
+.flights { grid-template-columns: 1fr; gap: 0; margin-top: 26px; border-bottom: 1px solid var(--hair); }
+.fl, .fl.now { border: 0; border-top: 1px solid var(--hair); border-radius: 0; padding: 16px 0; }
+.deco-cd { position: static; width: 280px; height: 157px; margin: 14px auto 0; transform: rotate(-4deg); }
+.deco-mf { position: static; width: 240px; height: 102px; margin: 16px auto 0; transform: rotate(3deg); }
+.deco-pg { position: static; width: 200px; height: 96px; margin: 10px auto 0; transform: rotate(-5deg); }
+.deco-cd svg, .deco-mf svg, .deco-pg svg { width: 100%; height: 100%; }
 
 /* arrival */
-.arr .st .pic { border-radius: 16px; }
-.arr .st .pic .num { left: 10px; top: 10px; width: 40px; height: 40px; padding: 0; border-radius: 50%; display: grid; place-items: center; color: #fff; font-size: 24px; background: #E62E1B; }
-.arr .st .pic .cap { right: 10px; bottom: 10px; border-radius: 999px; background: rgba(0,0,0,.74); color: #fff; }
-.arr .note { border-radius: 14px; }
+.arr .steps { grid-template-columns: 1fr; gap: 30px; }
+.arr .st .pic { border-radius: 3px; }
+.arr .st .pic .num { left: 10px; top: 10px; width: 38px; height: 38px; padding: 0; border-radius: 50%; display: grid; place-items: center; color: #fff; font-size: 23px; background: #E62E1B; }
+.arr .st .pic .cap { right: 10px; bottom: 10px; border-radius: 999px; background: rgba(0,0,0,.6); color: #fff; }
+.arr .st h3 { font-size: 18px; margin-top: 16px; }
+.arr .note { background: none; padding: 14px 0 0; border-top: 1px solid var(--hair); }
 
-/* photo */
-.ph-okada { margin-top: 14px; border-radius: var(--r); box-shadow: var(--shadow); }
-.ph-okada .cap { left: 12px; bottom: 12px; padding: 8px 16px; border-radius: 999px; background: rgba(0,0,0,.78); color: #fff; }
+/* Okada photo: full width, melting into the black */
+.ph-okada { margin: 50px -22px 0 !important; border-radius: 0; box-shadow: none; }
+.ph-okada img { aspect-ratio: 4 / 3; -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 22%, #000 58%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 22%, #000 58%, transparent 100%); }
+.ph-okada .cap { left: 0; right: 0; bottom: 14px; padding: 0; background: none; border-radius: 0; flex-direction: column; align-items: center; gap: 6px; white-space: nowrap; color: #fff; }
+.ph-okada .cap b { font-size: 26px; line-height: 1; letter-spacing: .08em; }
+.ph-okada .cap span { font-size: 10px; letter-spacing: .22em; color: var(--gold); }
+.deco-ph { margin: -10px auto 0; }
 
-/* program */
-.pg .pv { border-radius: 16px; overflow: hidden; }
-.pg ol { grid-template-columns: 1fr 1fr; gap: 10px; border-top: 0; }
-@media (max-width: 480px) { .pg ol { grid-template-columns: 1fr; } }
-.pg li { padding: 14px 16px 16px; border-bottom: 0; border-radius: 16px; background: var(--soft); }
-.pg .ex b { font-family: var(--serif); font-weight: 700; }
-
-/* checklist */
-.chk-h { margin-top: 34px; padding: 0 8px; border-top: 0; }
-.intro { padding: 10px 8px 14px; border-bottom: 0; }
-.main { grid-template-columns: 1fr; gap: 14px; margin-top: 4px; }
-.main > div:first-child { padding: 24px 20px 10px; }
-.side { position: static; }
-.pk { border-radius: var(--r); padding: 24px 22px 20px; }
-.pk input { border-radius: 6px; }
-.pk input:checked::after { border-color: #fff; }
-.pk .reset { border-radius: 999px; padding: 7px 14px; }
-.am { border-radius: var(--r); padding: 22px 22px 20px; }
-.am li::before { border-radius: 50%; }
-.sec dd .guide { border-radius: 999px; padding: 9px 16px; }
-
-/* schedule */
-.day .dh { border-radius: 999px; padding: 7px 14px; }
-.ft { justify-content: center; gap: 18px; border-top: 0; }
-/* fit on phones */
-.cd .digits { gap: 6px 10px; flex-wrap: nowrap; }
-.cd .d b { font-size: clamp(40px, 12.4vw, 96px); }
-.cd .d span { font-size: clamp(11px, 3vw, 16px); letter-spacing: .04em; }
+/* manifesto */
+.mf .h, .mf .lead, .mf .pull, .mf .kick b { font-family: var(--serif); font-weight: 700; }
 .mf .h { font-size: clamp(20px, 5.9vw, 40px); }
+.mf .h .n { font-weight: 800; }
 .mf .lead { font-size: clamp(15px, 4vw, 20px); }
 .mf .lead span { display: inline-block; }
-.pg .ex b { font-size: clamp(18px, 5.1vw, 32px); letter-spacing: .02em; text-wrap: balance; }
-.chk-h h2 { font-size: clamp(20px, 5.4vw, 28px); line-height: 1.45; text-wrap: balance; }
-.ph-okada .cap { flex-direction: column; align-items: flex-start; gap: 3px; border-radius: 16px; padding: 10px 16px; white-space: nowrap; }
-.ph-okada .cap b { font-size: 20px; line-height: 1; }
-.ph-okada .cap span { font-size: 10px; letter-spacing: .16em; }
-.am { background: var(--card); box-shadow: var(--shadow); }
-.hd .venue .big { white-space: nowrap; }
-@media (max-width: 640px) { .hd .venue { flex-wrap: wrap; gap: 6px 12px; } .hd .venue .big { font-size: 28px; } }
-.mf .pull { font-size: clamp(16px, 4.5vw, 24px); padding-left: 14px; }
+.mf .ir { border: 0; padding: 0; margin-top: 24px; }
+.mf .body p { font-weight: 500; }
+.mf .pull { font-size: clamp(16px, 4.5vw, 24px); padding-left: 16px; border-left-width: 2px; }
+.mf .kick { border-top: 0; padding-top: 0; margin-top: 40px; justify-content: center; }
 .mf .kick b { font-size: clamp(22px, 6.4vw, 44px); }
-/* decorations stay inside the cards at every width */
-.deco-cd { position: static; width: 300px; height: 168px; margin: 8px 0 0 auto; transform: rotate(-4deg); }
-.deco-mf { position: static; width: 240px; height: 102px; margin: 10px 0 0 -6px; transform: rotate(3deg); }
-.deco-pg { position: static; width: 200px; height: 96px; margin: 4px 0 0 auto; transform: rotate(-5deg); }
-.deco-cd svg, .deco-mf svg, .deco-pg svg { width: 100%; height: 100%; }
-.hero .name .inv { display: block; margin-bottom: 14px; font-family: var(--serif); font-weight: 700; font-size: 18px; line-height: 1.3; letter-spacing: .4em; color: var(--ink); }
-/* all Japanese text in the same mincho as the first-view title */
-body { font-family: var(--serif); font-weight: 500; }
-.sec dd, .mf .body p, .arr .st p, .am li, .day .it, .fl .dt { font-weight: 500; }
+
+/* program */
+.pg .pre { text-align: center; margin: -8px 0 22px; }
+.pg .pv { border-radius: 3px; overflow: hidden; }
+.pg ol { display: block; border-top: 1px solid var(--hair); }
+.pg li { display: grid; grid-template-columns: 50px 1fr; column-gap: 6px; padding: 22px 0 24px; background: none; border-radius: 0; border-bottom: 1px solid var(--hair); }
+.pg li .n { grid-row: 1 / span 3; font-size: 46px; }
+.pg li b { grid-column: 2; margin-top: 2px; font-size: 18px; }
+.pg li small, .pg li p { grid-column: 2; }
+.pg li p { font-size: 14px; }
+.pg .ex { justify-content: center; margin-top: 34px; }
+.pg .ex b { font-family: var(--serif); font-weight: 700; font-size: clamp(18px, 5.1vw, 32px); letter-spacing: .02em; text-wrap: balance; }
+
+/* checklist */
+.chk-h { text-align: center; }
+.chk-h .sub { margin-top: 10px; }
+.intro { display: block; text-align: center; padding: 14px 0 0; border: 0; font-size: 14px; }
+.intro .tag { display: block; margin-top: 12px; }
+.main { grid-template-columns: 1fr; gap: 44px; margin-top: 30px; }
+.main > div:first-child { background: none; padding: 0; box-shadow: none; border-top: 1px solid var(--hair); padding-top: 24px; }
+.sec dd { font-weight: 500; }
+.sec dd .guide { background: none; color: var(--ink); border: 1px solid rgba(255,255,255,.45); border-radius: 999px; padding: 9px 18px; }
+.side { position: static; gap: 44px; }
+.pk { background: none; padding: 0; color: var(--ink); }
+.pk label small { color: var(--mid); }
+.pk input { border: 1.5px solid rgba(255,255,255,.6); border-radius: 50%; width: 22px; height: 22px; }
+.pk input:checked::after { border-color: #fff; left: 6px; top: 2px; }
+.pk label:has(input:checked) span { text-decoration-color: rgba(255,255,255,.5); }
+.pk .reset { border-radius: 999px; padding: 7px 16px; }
+.am { background: none; padding: 0; }
+.am li { font-weight: 500; }
+.am li::before { border-radius: 50%; }
+
+/* schedule */
+.sch h2 { display: flex; flex-direction: column-reverse; align-items: center; gap: 8px; margin-bottom: 26px; }
+.sch h2 small { margin: 0; color: var(--gold); }
+.days { grid-template-columns: 1fr; gap: 34px; }
+.day .dh { background: none; padding: 0; justify-content: flex-start; gap: 12px; font-size: 13px; color: var(--acc); }
+.day .dh span { color: var(--mid); }
+.day .dt { font-size: 19px; margin: 6px 0 10px; }
+.day .it { font-weight: 500; }
+.day .it span { color: var(--gold); }
+.sch .note { text-align: center; margin-top: 22px; }
+.ft { justify-content: center; gap: 18px; border-top: 0; margin-top: 60px; }
 /* theme-v:end */
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -514,31 +527,25 @@ body { font-family: var(--serif); font-weight: 500; }
     <animateMotion dur="9s" repeatCount="indefinite" rotate="auto" keyPoints="0;1" keyTimes="0;1" calcMode="linear"><mpath href="#kvOrbit"/></animateMotion></g>
 
   <!-- loose paper pieces behind the V -->
-  <polygon points="78,300 150,278 156,300 84,322" fill="#F5C63C"/>
+  <g class="kv-bits"><polygon points="78,300 150,278 156,300 84,322" fill="#F5C63C"/>
   <polygon points="520,360 584,340 590,362 526,382" fill="#39B7C8"/>
   <polygon points="430,560 470,548 474,566 434,578" fill="#E62E1B"/>
   <polygon points="306,84 334,76 338,92 310,100" fill="#39B7C8"/>
   <polygon points="92,470 112,452 122,478" fill="#F5C63C"/>
-  <circle cx="556" cy="470" r="7" fill="#F5C63C"/>
+  <circle cx="556" cy="470" r="7" fill="#F5C63C"/></g>
 
   <!-- the V -->
-  <g clip-path="url(#kvV)">
-    <rect x="60" y="80" width="520" height="520" fill="#15161A"/>
-    <g clip-path="url(#kvL1)"><image href="/assets/kv/okada.jpg" x="62" y="108" width="330" height="158" preserveAspectRatio="xMidYMid slice"/></g>
-    <g clip-path="url(#kvL2)"><rect x="60" y="150" width="300" height="160" fill="#F5C63C"/><rect x="60" y="150" width="300" height="160" fill="url(#kvDotsK)"/></g>
-    <g clip-path="url(#kvL3)"><rect x="60" y="180" width="300" height="250" fill="#F6F1E4"/><g stroke="#C9C1AE" stroke-width="1"><line x1="83" y1="270" x2="83" y2="410"/><line x1="109" y1="270" x2="109" y2="410"/><line x1="135" y1="270" x2="135" y2="410"/><line x1="161" y1="270" x2="161" y2="410"/><line x1="187" y1="270" x2="187" y2="410"/><line x1="213" y1="270" x2="213" y2="410"/><line x1="239" y1="270" x2="239" y2="410"/><line x1="265" y1="270" x2="265" y2="410"/><line x1="291" y1="270" x2="291" y2="410"/><line x1="317" y1="270" x2="317" y2="410"/><line x1="70" y1="273" x2="320" y2="273"/><line x1="70" y1="299" x2="320" y2="299"/><line x1="70" y1="325" x2="320" y2="325"/><line x1="70" y1="351" x2="320" y2="351"/><line x1="70" y1="377" x2="320" y2="377"/><line x1="70" y1="403" x2="320" y2="403"/></g><circle cx="96" cy="286" r="8.5" fill="none" stroke="#1F4FA3" stroke-width="4"/><circle cx="96" cy="312" r="8.5" fill="none" stroke="#E62E1B" stroke-width="4"/><circle cx="96" cy="338" r="8.5" fill="none" stroke="#1F4FA3" stroke-width="4"/><circle cx="96" cy="364" r="8.5" fill="none" stroke="#2E8B57" stroke-width="4"/><circle cx="96" cy="390" r="8.5" fill="none" stroke="#E62E1B" stroke-width="4"/><circle cx="122" cy="286" r="8.5" fill="none" stroke="#E62E1B" stroke-width="4"/><circle cx="122" cy="312" r="8.5" fill="none" stroke="#1F4FA3" stroke-width="4"/><circle cx="122" cy="338" r="8.5" fill="none" stroke="#E62E1B" stroke-width="4"/><circle cx="122" cy="364" r="8.5" fill="none" stroke="#1F4FA3" stroke-width="4"/><circle cx="122" cy="390" r="8.5" fill="none" stroke="#1F4FA3" stroke-width="4"/><circle cx="148" cy="286" r="8.5" fill="none" stroke="#E62E1B" stroke-width="4"/><circle cx="148" cy="312" r="8.5" fill="none" stroke="#1F4FA3" stroke-width="4"/><circle cx="148" cy="338" r="8.5" fill="none" stroke="#E62E1B" stroke-width="4"/><circle cx="148" cy="364" r="8.5" fill="none" stroke="#E62E1B" stroke-width="4"/><circle cx="148" cy="390" r="8.5" fill="none" stroke="#E62E1B" stroke-width="4"/><circle cx="174" cy="286" r="8.5" fill="none" stroke="#1F4FA3" stroke-width="4"/><circle cx="174" cy="312" r="8.5" fill="none" stroke="#1F4FA3" stroke-width="4"/><circle cx="174" cy="338" r="8.5" fill="none" stroke="#E62E1B" stroke-width="4"/><circle cx="174" cy="364" r="8.5" fill="none" stroke="#E62E1B" stroke-width="4"/><circle cx="174" cy="390" r="8.5" fill="none" stroke="#E62E1B" stroke-width="4"/><circle cx="200" cy="286" r="8.5" fill="none" stroke="#1F4FA3" stroke-width="4"/><circle cx="200" cy="312" r="8.5" fill="none" stroke="#1F4FA3" stroke-width="4"/><circle cx="200" cy="338" r="8.5" fill="none" stroke="#E62E1B" stroke-width="4"/><circle cx="200" cy="364" r="8.5" fill="none" stroke="#1F4FA3" stroke-width="4"/><circle cx="200" cy="390" r="8.5" fill="none" stroke="#E62E1B" stroke-width="4"/><circle cx="226" cy="286" r="8.5" fill="none" stroke="#E62E1B" stroke-width="4"/><circle cx="226" cy="312" r="8.5" fill="none" stroke="#2E8B57" stroke-width="4"/><circle cx="226" cy="338" r="8.5" fill="none" stroke="#2E8B57" stroke-width="4"/><circle cx="226" cy="364" r="8.5" fill="none" stroke="#1F4FA3" stroke-width="4"/><circle cx="226" cy="390" r="8.5" fill="none" stroke="#E62E1B" stroke-width="4"/><circle cx="252" cy="286" r="8.5" fill="none" stroke="#1F4FA3" stroke-width="4"/><circle cx="252" cy="312" r="8.5" fill="none" stroke="#1F4FA3" stroke-width="4"/><circle cx="252" cy="338" r="8.5" fill="none" stroke="#1F4FA3" stroke-width="4"/><circle cx="252" cy="364" r="8.5" fill="none" stroke="#E62E1B" stroke-width="4"/><circle cx="252" cy="390" r="8.5" fill="none" stroke="#E62E1B" stroke-width="4"/><circle cx="278" cy="286" r="8.5" fill="none" stroke="#E62E1B" stroke-width="4"/><circle cx="278" cy="312" r="8.5" fill="none" stroke="#1F4FA3" stroke-width="4"/><circle cx="278" cy="338" r="8.5" fill="none" stroke="#E62E1B" stroke-width="4"/><circle cx="278" cy="364" r="8.5" fill="none" stroke="#1F4FA3" stroke-width="4"/><circle cx="278" cy="390" r="8.5" fill="none" stroke="#1F4FA3" stroke-width="4"/></g>
-    <g clip-path="url(#kvL4)"><image href="/assets/kv/table.jpg" x="110" y="330" width="300" height="200" preserveAspectRatio="xMidYMid slice"/></g>
-    <g clip-path="url(#kvR1)"><image href="/assets/kv/show.jpg" x="330" y="40" width="250" height="260" preserveAspectRatio="xMidYMid slice"/></g>
-    <g clip-path="url(#kvR2)"><rect x="300" y="180" width="290" height="180" fill="#98117F"/>
-      <text x="357" y="236" transform="rotate(19.8 357 236)" font-family="'Barlow Condensed','Avenir Next Condensed',sans-serif" font-weight="800" font-size="21" fill="#fff" letter-spacing="1.6">OKADA MANILA</text></g>
-    <g clip-path="url(#kvR3)"><image href="/assets/kv/room.jpg" x="300" y="222" width="260" height="210" preserveAspectRatio="xMidYMid slice"/></g>
-    <g clip-path="url(#kvR4)"><rect x="300" y="300" width="290" height="230" fill="#E62E1B"/><rect x="300" y="300" width="290" height="230" fill="url(#kvDots)"/>
-      <text x="330" y="400" transform="rotate(19.8 330 400)" font-family="'Barlow Condensed','Avenir Next Condensed',sans-serif" font-weight="800" font-size="50" fill="#fff" letter-spacing="1">5000</text></g>
-    <g clip-path="url(#kvB)"><image href="/assets/kv/pool.jpg" x="200" y="420" width="250" height="190" preserveAspectRatio="xMidYMid slice"/></g>
-    <!-- cut-paper edges -->
-    <g stroke="#fff" stroke-width="3"><line x1="60" y1="276.4" x2="340" y2="175.6"/><line x1="60" y1="300.4" x2="340" y2="199.6"/><line x1="60" y1="424.4" x2="340" y2="323.6"/><line x1="300" y1="188.8" x2="580" y2="289.6"/><line x1="300" y1="226.8" x2="580" y2="327.6"/><line x1="300" y1="322.8" x2="580" y2="423.6"/>
-      <polyline points="200,470 320,430 440,470" fill="none"/></g>
-  </g>
+  <g clip-path="url(#kvV)"><rect class="kv-base" x="60" y="80" width="520" height="520" fill="#15161A"/></g>
+  <g class="kv-b b1"><g clip-path="url(#kvV)"><g clip-path="url(#kvL1)"><image href="/assets/kv/okada.jpg" x="62" y="108" width="330" height="158" preserveAspectRatio="xMidYMid slice"/></g></g></g>
+  <g class="kv-b b3"><g clip-path="url(#kvV)"><g clip-path="url(#kvL2)"><rect x="60" y="150" width="300" height="160" fill="#F5C63C"/><rect x="60" y="150" width="300" height="160" fill="url(#kvDotsK)"/></g></g></g>
+  <g class="kv-b b5"><g clip-path="url(#kvV)"><g clip-path="url(#kvL3)"><rect x="60" y="180" width="300" height="250" fill="#F6F1E4"/><g stroke="#C9C1AE" stroke-width="1"><line x1="83" y1="270" x2="83" y2="410"/><line x1="109" y1="270" x2="109" y2="410"/><line x1="135" y1="270" x2="135" y2="410"/><line x1="161" y1="270" x2="161" y2="410"/><line x1="187" y1="270" x2="187" y2="410"/><line x1="213" y1="270" x2="213" y2="410"/><line x1="239" y1="270" x2="239" y2="410"/><line x1="265" y1="270" x2="265" y2="410"/><line x1="291" y1="270" x2="291" y2="410"/><line x1="317" y1="270" x2="317" y2="410"/><line x1="70" y1="273" x2="320" y2="273"/><line x1="70" y1="299" x2="320" y2="299"/><line x1="70" y1="325" x2="320" y2="325"/><line x1="70" y1="351" x2="320" y2="351"/><line x1="70" y1="377" x2="320" y2="377"/><line x1="70" y1="403" x2="320" y2="403"/></g><circle cx="96" cy="286" r="8.5" fill="none" stroke="#1F4FA3" stroke-width="4"/><circle cx="96" cy="312" r="8.5" fill="none" stroke="#E62E1B" stroke-width="4"/><circle cx="96" cy="338" r="8.5" fill="none" stroke="#1F4FA3" stroke-width="4"/><circle cx="96" cy="364" r="8.5" fill="none" stroke="#2E8B57" stroke-width="4"/><circle cx="96" cy="390" r="8.5" fill="none" stroke="#E62E1B" stroke-width="4"/><circle cx="122" cy="286" r="8.5" fill="none" stroke="#E62E1B" stroke-width="4"/><circle cx="122" cy="312" r="8.5" fill="none" stroke="#1F4FA3" stroke-width="4"/><circle cx="122" cy="338" r="8.5" fill="none" stroke="#E62E1B" stroke-width="4"/><circle cx="122" cy="364" r="8.5" fill="none" stroke="#1F4FA3" stroke-width="4"/><circle cx="122" cy="390" r="8.5" fill="none" stroke="#1F4FA3" stroke-width="4"/><circle cx="148" cy="286" r="8.5" fill="none" stroke="#E62E1B" stroke-width="4"/><circle cx="148" cy="312" r="8.5" fill="none" stroke="#1F4FA3" stroke-width="4"/><circle cx="148" cy="338" r="8.5" fill="none" stroke="#E62E1B" stroke-width="4"/><circle cx="148" cy="364" r="8.5" fill="none" stroke="#E62E1B" stroke-width="4"/><circle cx="148" cy="390" r="8.5" fill="none" stroke="#E62E1B" stroke-width="4"/><circle cx="174" cy="286" r="8.5" fill="none" stroke="#1F4FA3" stroke-width="4"/><circle cx="174" cy="312" r="8.5" fill="none" stroke="#1F4FA3" stroke-width="4"/><circle cx="174" cy="338" r="8.5" fill="none" stroke="#E62E1B" stroke-width="4"/><circle cx="174" cy="364" r="8.5" fill="none" stroke="#E62E1B" stroke-width="4"/><circle cx="174" cy="390" r="8.5" fill="none" stroke="#E62E1B" stroke-width="4"/><circle cx="200" cy="286" r="8.5" fill="none" stroke="#1F4FA3" stroke-width="4"/><circle cx="200" cy="312" r="8.5" fill="none" stroke="#1F4FA3" stroke-width="4"/><circle cx="200" cy="338" r="8.5" fill="none" stroke="#E62E1B" stroke-width="4"/><circle cx="200" cy="364" r="8.5" fill="none" stroke="#1F4FA3" stroke-width="4"/><circle cx="200" cy="390" r="8.5" fill="none" stroke="#E62E1B" stroke-width="4"/><circle cx="226" cy="286" r="8.5" fill="none" stroke="#E62E1B" stroke-width="4"/><circle cx="226" cy="312" r="8.5" fill="none" stroke="#2E8B57" stroke-width="4"/><circle cx="226" cy="338" r="8.5" fill="none" stroke="#2E8B57" stroke-width="4"/><circle cx="226" cy="364" r="8.5" fill="none" stroke="#1F4FA3" stroke-width="4"/><circle cx="226" cy="390" r="8.5" fill="none" stroke="#E62E1B" stroke-width="4"/><circle cx="252" cy="286" r="8.5" fill="none" stroke="#1F4FA3" stroke-width="4"/><circle cx="252" cy="312" r="8.5" fill="none" stroke="#1F4FA3" stroke-width="4"/><circle cx="252" cy="338" r="8.5" fill="none" stroke="#1F4FA3" stroke-width="4"/><circle cx="252" cy="364" r="8.5" fill="none" stroke="#E62E1B" stroke-width="4"/><circle cx="252" cy="390" r="8.5" fill="none" stroke="#E62E1B" stroke-width="4"/><circle cx="278" cy="286" r="8.5" fill="none" stroke="#E62E1B" stroke-width="4"/><circle cx="278" cy="312" r="8.5" fill="none" stroke="#1F4FA3" stroke-width="4"/><circle cx="278" cy="338" r="8.5" fill="none" stroke="#E62E1B" stroke-width="4"/><circle cx="278" cy="364" r="8.5" fill="none" stroke="#1F4FA3" stroke-width="4"/><circle cx="278" cy="390" r="8.5" fill="none" stroke="#1F4FA3" stroke-width="4"/></g></g></g>
+  <g class="kv-b b7"><g clip-path="url(#kvV)"><g clip-path="url(#kvL4)"><image href="/assets/kv/table.jpg" x="110" y="330" width="300" height="200" preserveAspectRatio="xMidYMid slice"/></g></g></g>
+  <g class="kv-b b2"><g clip-path="url(#kvV)"><g clip-path="url(#kvR1)"><image href="/assets/kv/show.jpg" x="330" y="40" width="250" height="260" preserveAspectRatio="xMidYMid slice"/></g></g></g>
+  <g class="kv-b b4"><g clip-path="url(#kvV)"><g clip-path="url(#kvR2)"><rect x="300" y="180" width="290" height="180" fill="#98117F"/><text x="357" y="236" transform="rotate(19.8 357 236)" font-family="'Barlow Condensed','Avenir Next Condensed',sans-serif" font-weight="800" font-size="21" fill="#fff" letter-spacing="1.6">OKADA MANILA</text></g></g></g>
+  <g class="kv-b b6"><g clip-path="url(#kvV)"><g clip-path="url(#kvR3)"><image href="/assets/kv/room.jpg" x="300" y="222" width="260" height="210" preserveAspectRatio="xMidYMid slice"/></g></g></g>
+  <g class="kv-b b8"><g clip-path="url(#kvV)"><g clip-path="url(#kvR4)"><rect x="300" y="300" width="290" height="230" fill="#E62E1B"/><rect x="300" y="300" width="290" height="230" fill="url(#kvDots)"/><text x="330" y="400" transform="rotate(19.8 330 400)" font-family="'Barlow Condensed','Avenir Next Condensed',sans-serif" font-weight="800" font-size="50" fill="#fff" letter-spacing="1">5000</text></g></g></g>
+  <g class="kv-b b9"><g clip-path="url(#kvV)"><g clip-path="url(#kvB)"><image href="/assets/kv/pool.jpg" x="200" y="420" width="250" height="190" preserveAspectRatio="xMidYMid slice"/></g></g></g>
+  <g class="kv-edge" clip-path="url(#kvV)"><g stroke="#fff" stroke-width="3"><line x1="60" y1="276.4" x2="340" y2="175.6"/><line x1="60" y1="300.4" x2="340" y2="199.6"/><line x1="60" y1="424.4" x2="340" y2="323.6"/><line x1="300" y1="188.8" x2="580" y2="289.6"/><line x1="300" y1="226.8" x2="580" y2="327.6"/><line x1="300" y1="322.8" x2="580" y2="423.6"/><polyline points="200,470 320,430 440,470" fill="none"/></g></g>
 
   <!-- boarding pass -->
   <g class="kv-pass" filter="url(#kvSh)"><g transform="translate(34 318) rotate(-17)">
