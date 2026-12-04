@@ -22,12 +22,12 @@
 <link rel="canonical" href="https://verion-gaming.jp/f92c/">
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<meta name="theme-color" content="#E88A2E">
+<meta name="theme-color" content="#F1F0ED">
 <style>html{color-scheme:light dark}img{max-width:100%}</style>
 </head><body>
 <title>後藤翔一 様 出発ボード</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;500;700;900&family=Barlow+Condensed:wght@700;800&family=Barlow:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;500;700;900&family=Barlow+Condensed:wght@700;800&family=Barlow:wght@500;600&family=Shippori+Mincho:wght@600;700;800&display=swap">
 <style>
 :root {
   --bg: #FFFFFF; --ink: #111318; --body: #3A3D44; --mid: #8A8D94; --rule: #111318; --hair: #DCDCD8;
@@ -307,6 +307,147 @@ html, body { overflow-x: hidden; max-width: 100%; }
 /* program trailer */
 .pg .pv { margin: 0 0 20px; background: #000; }
 .pg .pv video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; }
+/* theme-v:start */
+:root {
+  --bg: #F1F0ED; --card: #FFFFFF; --ink: #0A0A0C; --body: #33353B; --mid: #84868D; --rule: #0A0A0C; --hair: #E5E3DE;
+  --panel: #000000; --panel-ink: #FFFFFF; --panel-hair: rgba(255,255,255,.16); --panel-tag: #E9C46A;
+  --soft: #F4F2ED; --acc: #E62E1B; --check: #E62E1B; --okada: #98117F;
+  --shadow: 0 1px 2px rgba(10,10,12,.05), 0 14px 36px rgba(10,10,12,.08);
+  --card-face: #FFFFFF; --card-ink: #0A0A0C;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #060607; --card: #151517; --ink: #F4F2EC; --body: #CBC9C3; --mid: #8E9096; --rule: #F4F2EC; --hair: #2B2C30;
+    --panel: #000000; --panel-ink: #FFFFFF; --panel-hair: rgba(255,255,255,.16); --panel-tag: #E9C46A;
+    --soft: #1D1D20; --acc: #FF4B37; --check: #FF4B37; --okada: #D45FC0;
+    --shadow: 0 0 0 1px rgba(255,255,255,.07);
+    --card-face: #F4F2EC; --card-ink: #0A0A0C;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #060607; --card: #151517; --ink: #F4F2EC; --body: #CBC9C3; --mid: #8E9096; --rule: #F4F2EC; --hair: #2B2C30;
+  --panel: #000000; --panel-ink: #FFFFFF; --panel-hair: rgba(255,255,255,.16); --panel-tag: #E9C46A;
+  --soft: #1D1D20; --acc: #FF4B37; --check: #FF4B37; --okada: #D45FC0;
+  --shadow: 0 0 0 1px rgba(255,255,255,.07);
+  --card-face: #F4F2EC; --card-ink: #0A0A0C;
+}
+:root { --r: 26px; --serif: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif; }
+body { background: var(--bg); }
+.wrap { max-width: 720px; padding: 14px 14px 64px; }
+@media (min-width: 641px) { .wrap { padding: 32px 24px 80px; } }
+
+/* first view */
+.fv { background: var(--card); border-radius: 32px; padding: 12px 12px 28px; box-shadow: var(--shadow); text-align: center; }
+.fv-art { background: #000; border-radius: 22px; padding: 28px 20px; overflow: hidden; }
+.fv-art img { display: block; width: min(100%, 420px); height: auto; margin: 0 auto; }
+.fv h1 { margin: 22px 0 0; font-family: var(--serif); font-weight: 700; font-size: clamp(20px, 6.2vw, 38px); line-height: 1.3; letter-spacing: .04em; white-space: nowrap; color: var(--ink); }
+.fv .sun { display: block; width: 9px; height: 9px; margin: 16px auto 0; border-radius: 50%; background: var(--acc); }
+.fv .by { margin: 14px 0 0; font-family: "Barlow", "Avenir Next", sans-serif; font-weight: 600; text-transform: uppercase; line-height: 1.5; }
+.fv .by span { display: block; font-size: 10px; letter-spacing: .34em; color: var(--mid); }
+.fv .by b { display: block; margin-top: 4px; font-weight: 600; font-size: clamp(12px, 3.5vw, 14px); letter-spacing: .2em; color: var(--ink); }
+.fv .by b i { font-style: normal; color: var(--acc); }
+@media (prefers-reduced-motion: no-preference) {
+  .fv-art img { animation: fvin 1.1s cubic-bezier(.2,.8,.2,1) both, fvfloat 6s ease-in-out 1.2s infinite alternate; }
+  .fv h1 { animation: fvup .8s cubic-bezier(.2,.8,.2,1) .35s both; }
+  .fv .sun { animation: fvup .8s cubic-bezier(.2,.8,.2,1) .5s both; }
+  .fv .by { animation: fvup .8s cubic-bezier(.2,.8,.2,1) .6s both; }
+}
+@keyframes fvin { from { opacity: 0; transform: translateY(16px) scale(.95); } to { opacity: 1; transform: none; } }
+@keyframes fvfloat { from { transform: translateY(0); } to { transform: translateY(-6px); } }
+@keyframes fvup { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+/* shared card look */
+.hd, .arr, .pg, .sch, .main > div:first-child { background: var(--card); border-radius: var(--r); box-shadow: var(--shadow); }
+.arr, .pg, .sch { margin-top: 14px; padding: 24px 20px 22px; border-top: 0; }
+.arr h2, .pg h2, .sch h2, .chk-h h2 { font-family: var(--serif); font-weight: 700; letter-spacing: .05em; }
+
+/* name */
+.hd { margin-top: 14px; padding: 20px 22px !important; border-bottom: 0 !important; align-items: center; }
+.hd .venue .big { font-size: clamp(34px, 6vw, 48px); }
+@media (max-width: 640px) {
+  .hd { gap: 14px; }
+  .hd .venue { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-top: 14px; }
+  .hd .venue .big { font-size: 30px; line-height: 1; }
+  .hd .venue .big br { display: none; }
+  .hd .venue .sm { margin-top: 0; font-size: 12px; white-space: nowrap; }
+}
+
+/* dark surfaces: countdown and manifesto */
+.cd, .mf {
+  --ink: #FFFFFF; --body: rgba(255,255,255,.80); --mid: rgba(255,255,255,.58); --rule: rgba(255,255,255,.34); --hair: rgba(255,255,255,.18);
+  --acc: #FF4631; --okada: #DC6BCB; --card-face: #F4F2EC; --card-ink: #0A0A0C;
+  background: #000; color: #fff; border-radius: var(--r); border-top: 0; margin-top: 14px;
+}
+.cd .deco .chip-k, .mf .deco .chip-k { fill: #2A2A2F; }
+.cd { padding: 24px 20px 22px; }
+.cd .lbl { font-weight: 500; font-size: 15px; }
+.cd .lbl b { font-weight: 700; }
+.fl { border-width: 1px; border-radius: 16px; }
+.fl.now { border-color: var(--acc); }
+.route .track .end { border-radius: 50%; }
+.mf { padding: 30px 22px 26px; }
+.mf .h, .mf .lead, .mf .pull, .mf .kick b { font-family: var(--serif); font-weight: 700; }
+.mf .h .n { font-weight: 800; }
+.mf .ir { border-width: 1px; border-radius: 16px; }
+.mf .pull { border-left-width: 3px; }
+
+/* arrival */
+.arr .st .pic { border-radius: 16px; }
+.arr .st .pic .num { left: 10px; top: 10px; width: 40px; height: 40px; padding: 0; border-radius: 50%; display: grid; place-items: center; color: #fff; font-size: 24px; background: #E62E1B; }
+.arr .st .pic .cap { right: 10px; bottom: 10px; border-radius: 999px; background: rgba(0,0,0,.74); color: #fff; }
+.arr .note { border-radius: 14px; }
+
+/* photo */
+.ph-okada { margin-top: 14px; border-radius: var(--r); box-shadow: var(--shadow); }
+.ph-okada .cap { left: 12px; bottom: 12px; padding: 8px 16px; border-radius: 999px; background: rgba(0,0,0,.78); color: #fff; }
+
+/* program */
+.pg .pv { border-radius: 16px; overflow: hidden; }
+.pg ol { grid-template-columns: 1fr 1fr; gap: 10px; border-top: 0; }
+@media (max-width: 480px) { .pg ol { grid-template-columns: 1fr; } }
+.pg li { padding: 14px 16px 16px; border-bottom: 0; border-radius: 16px; background: var(--soft); }
+.pg .ex b { font-family: var(--serif); font-weight: 700; }
+
+/* checklist */
+.chk-h { margin-top: 34px; padding: 0 8px; border-top: 0; }
+.intro { padding: 10px 8px 14px; border-bottom: 0; }
+.main { grid-template-columns: 1fr; gap: 14px; margin-top: 4px; }
+.main > div:first-child { padding: 24px 20px 10px; }
+.side { position: static; }
+.pk { border-radius: var(--r); padding: 24px 22px 20px; }
+.pk input { border-radius: 6px; }
+.pk input:checked::after { border-color: #fff; }
+.pk .reset { border-radius: 999px; padding: 7px 14px; }
+.am { border-radius: var(--r); padding: 22px 22px 20px; }
+.am li::before { border-radius: 50%; }
+.sec dd .guide { border-radius: 999px; padding: 9px 16px; }
+
+/* schedule */
+.day .dh { border-radius: 999px; padding: 7px 14px; }
+.ft { justify-content: center; gap: 18px; border-top: 0; }
+/* fit on phones */
+.cd .digits { gap: 6px 10px; flex-wrap: nowrap; }
+.cd .d b { font-size: clamp(40px, 12.4vw, 96px); }
+.cd .d span { font-size: clamp(11px, 3vw, 16px); letter-spacing: .04em; }
+.mf .h { font-size: clamp(20px, 5.9vw, 40px); }
+.mf .lead { font-size: clamp(15px, 4vw, 20px); }
+.mf .lead span { display: inline-block; }
+.pg .ex b { font-size: clamp(18px, 5.1vw, 32px); letter-spacing: .02em; text-wrap: balance; }
+.chk-h h2 { font-size: clamp(20px, 5.4vw, 28px); line-height: 1.45; text-wrap: balance; }
+.ph-okada .cap { flex-direction: column; align-items: flex-start; gap: 3px; border-radius: 16px; padding: 10px 16px; white-space: nowrap; }
+.ph-okada .cap b { font-size: 20px; line-height: 1; }
+.ph-okada .cap span { font-size: 10px; letter-spacing: .16em; }
+.am { background: var(--card); box-shadow: var(--shadow); }
+.hd .venue .big { white-space: nowrap; }
+@media (max-width: 640px) { .hd .venue { flex-wrap: wrap; gap: 6px 12px; } .hd .venue .big { font-size: 28px; } }
+.mf .pull { font-size: clamp(16px, 4.5vw, 24px); padding-left: 14px; }
+.mf .kick b { font-size: clamp(22px, 6.4vw, 44px); }
+/* decorations stay inside the cards at every width */
+.deco-cd { position: static; width: 300px; height: 168px; margin: 8px 0 0 auto; transform: rotate(-4deg); }
+.deco-mf { position: static; width: 240px; height: 102px; margin: 10px 0 0 -6px; transform: rotate(3deg); }
+.deco-pg { position: static; width: 200px; height: 96px; margin: 4px 0 0 auto; transform: rotate(-5deg); }
+.deco-cd svg, .deco-mf svg, .deco-pg svg { width: 100%; height: 100%; }
+/* theme-v:end */
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="chip" viewBox="0 0 100 100">
@@ -321,6 +462,14 @@ html, body { overflow-x: hidden; max-width: 100%; }
 </svg>
 
 <div class="wrap">
+  <!--fv-->
+  <section class="fv">
+    <div class="fv-art"><img src="/assets/v_key.jpg" width="1160" height="1170" alt="VERION"></div>
+    <h1>VERION ゲーミング研修</h1>
+    <span class="sun" aria-hidden="true"></span>
+    <p class="by"><span>Produced by</span><b>VERION JAPAN <i>&amp;</i> VERION TOUR</b></p>
+  </section>
+  <!--/fv-->
   <header class="hd" style="border-bottom-width:1px; padding-bottom:14px">
     <div>
       <div class="hero" style="padding:0">
@@ -328,8 +477,8 @@ html, body { overflow-x: hidden; max-width: 100%; }
       </div>
     </div>
     <div class="venue">
-      <div class="big cond">OKADA<br>MANILA</div>
-      <div class="sm">VERION ゲーミング研修 12.11 FRI — 12.13 SUN</div>
+      <div class="big cond">OKADA <br>MANILA</div>
+      <div class="sm">12.11 FRI — 12.13 SUN</div>
     </div>
   </header>
 
@@ -449,7 +598,7 @@ html, body { overflow-x: hidden; max-width: 100%; }
   </svg></div>
   <section class="mf">
     <h2 class="h"><span class="n">5000</span>年間<br>成長し続けている産業がある</h2>
-    <p class="lead">そして、AI時代では、これまでにないほど成長する。</p>
+    <p class="lead"><span>そして、AI時代では、</span><span>これまでにないほど成長する。</span></p>
     <div class="ir"><b>2030</b><span>大阪 IR 開業予定<small>Osaka Integrated Resort</small></span></div>
     <div class="body">
       <p>メソポタミアの遺跡から、約五千年前のサイコロが出土しています。文字を持つ前から、人は賭けていました。ローマの闘技場でも、江戸の富くじでも。</p>
@@ -524,7 +673,7 @@ html, body { overflow-x: hidden; max-width: 100%; }
   </section>
 
   <div class="chk-h">
-    <h2><span class="vr">VERION</span> ゲーミング研修 出発前チェックリスト</h2>
+    <h2>出発前チェックリスト</h2>
     <div class="sub">出発前に一度お目通しください。持ち物はタップでチェックできます。</div>
   </div>
   <div class="intro" style="border-top:0"><span>最高に濃い三日間を、万全の準備で迎えていただくためのご案内です。出発前に一度お目通しください。</span><span class="tag">Read before departure</span></div>
