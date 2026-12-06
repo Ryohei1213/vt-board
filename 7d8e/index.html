@@ -22,12 +22,12 @@
 <link rel="canonical" href="https://verion-gaming.jp/7d8e/">
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<meta name="theme-color" content="#E88A2E">
+<meta name="theme-color" content="#000000">
 <style>html{color-scheme:light dark}img{max-width:100%}</style>
 </head><body>
 <title>後藤洋二 様 出発ボード</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;500;700;900&family=Barlow+Condensed:wght@700;800&family=Barlow:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;500;700;900&family=Barlow+Condensed:wght@700;800&family=Barlow:wght@500;600&family=Shippori+Mincho:wght@500;600;700;800&display=swap">
 <style>
 :root {
   --bg: #FFFFFF; --ink: #111318; --body: #3A3D44; --mid: #8A8D94; --rule: #111318; --hair: #DCDCD8;
@@ -312,6 +312,183 @@ html, body { overflow-x: hidden; max-width: 100%; }
 .pg .prebtn { display: flex; width: fit-content; align-items: center; gap: 8px; margin: -6px 0 20px; padding: 10px 16px; background: var(--ink); color: var(--bg); font-weight: 700; font-size: 14px; letter-spacing: .04em; text-decoration: none; }
 .pg .prebtn span { color: var(--acc); }
 .pg .prebtn:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+/* theme-v:start */
+/* One continuous black page: no cards, no boxed backgrounds. Sections are set apart by space and a thin falling line. */
+:root, :root:not([data-theme="light"]), :root[data-theme="dark"] {
+  --bg: #000000; --card: #000000; --ink: #F6F3EC; --body: rgba(246,243,236,.80); --mid: rgba(246,243,236,.52);
+  --rule: rgba(255,255,255,.30); --hair: rgba(255,255,255,.14);
+  --panel: transparent; --panel-ink: #F6F3EC; --panel-hair: rgba(255,255,255,.14); --panel-tag: #D9B45A;
+  --soft: transparent; --acc: #FF4631; --check: #FF4631; --okada: #DC6BCB; --gold: #D9B45A;
+  --card-face: #F4F2EC; --card-ink: #0A0A0C;
+  --serif: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+}
+html { background: #000; }
+body { background: #000; color: var(--ink); font-family: var(--serif); font-weight: 500; }
+.wrap { max-width: 640px; padding: 0 22px 72px; }
+.tag { color: var(--gold); }
+.deco .chip-k { fill: #2A2A2F; }
+
+/* first view */
+.fv { text-align: center; padding-top: 6px; }
+.fv-art { margin: 0 -16px; }
+.fv-art .kv { display: block; width: min(100%, 540px); height: auto; margin: 0 auto; overflow: visible; }
+.fv h1 { margin: 2px 0 0; font-family: var(--serif); font-weight: 700; font-size: clamp(20px, 6.2vw, 38px); line-height: 1.3; letter-spacing: .04em; white-space: nowrap; color: var(--ink); }
+.fv .sun { display: block; width: 9px; height: 9px; margin: 16px auto 0; border-radius: 50%; background: var(--acc); }
+.fv .by { margin: 14px 0 0; font-family: "Barlow", "Avenir Next", sans-serif; font-weight: 600; text-transform: uppercase; line-height: 1.5; }
+.fv .by span { display: block; font-size: 10px; letter-spacing: .34em; color: var(--mid); }
+.fv .by b { display: block; margin-top: 4px; font-weight: 600; font-size: clamp(12px, 3.5vw, 14px); letter-spacing: .2em; color: var(--ink); }
+.fv .by b i { font-style: normal; color: var(--acc); }
+
+/* the V is assembled piece by piece */
+@media (prefers-reduced-motion: no-preference) {
+  .kv-sun, .kv-ph, .kv-tyo, .kv-b, .kv-bits, .kv-card, .kv-die, .kv-chip, .kv-pass, .kv-label { transform-box: fill-box; transform-origin: center; }
+  .kv-base { animation: kvfade 1.2s ease .1s both; }
+  .kv-sun { animation: kvpop .9s cubic-bezier(.3,1.4,.4,1) .15s both; }
+  .kv-tyo { animation: kvfade .6s ease .7s both; }
+  .kv-ph { animation: kvpop .9s cubic-bezier(.3,1.4,.4,1) .35s both; }
+  .kv-b { animation: .75s cubic-bezier(.2,.8,.2,1) both; }
+  .kv-b.b1, .kv-b.b3, .kv-b.b5, .kv-b.b7 { animation-name: kvfromL; }
+  .kv-b.b2, .kv-b.b4, .kv-b.b6, .kv-b.b8 { animation-name: kvfromR; }
+  .kv-b.b9 { animation-name: kvfromB; }
+  .kv-b.b1 { animation-delay: .55s; } .kv-b.b2 { animation-delay: .80s; } .kv-b.b3 { animation-delay: 1.05s; }
+  .kv-b.b4 { animation-delay: 1.30s; } .kv-b.b5 { animation-delay: 1.55s; } .kv-b.b6 { animation-delay: 1.80s; }
+  .kv-b.b7 { animation-delay: 2.05s; } .kv-b.b8 { animation-delay: 2.30s; } .kv-b.b9 { animation-delay: 2.55s; }
+  .kv-edge { animation: kvfade .6s ease 3.2s both; }
+  .kv-label { animation: kvpop .6s cubic-bezier(.2,.8,.2,1) 3.25s both; }
+  .kv-bits { animation: kvpop .7s cubic-bezier(.3,1.4,.4,1) 3.35s both; }
+  .kv-pass { animation: kvleft .8s cubic-bezier(.2,.8,.2,1) 3.45s both; }
+  .kv-card.c1 { animation: kvdeal .8s cubic-bezier(.2,.8,.2,1) 3.6s both, kvfloat 5s ease-in-out 4.6s infinite alternate; }
+  .kv-card.c2 { animation: kvdeal .8s cubic-bezier(.2,.8,.2,1) 3.75s both, kvfloat 5.6s ease-in-out 4.9s infinite alternate; }
+  .kv-die { animation: kvdie .9s cubic-bezier(.3,1.4,.4,1) 3.95s both, kvfloat 4.4s ease-in-out 5s infinite alternate; }
+  .kv-chip.k1 { animation: kvdrop .6s cubic-bezier(.3,1.4,.4,1) 4.05s both; }
+  .kv-chip.k2 { animation: kvdrop .6s cubic-bezier(.3,1.4,.4,1) 4.17s both; }
+  .kv-chip.k3 { animation: kvdrop .6s cubic-bezier(.3,1.4,.4,1) 4.29s both; }
+  .fv h1 { animation: fvup .9s cubic-bezier(.2,.8,.2,1) 3.3s both; }
+  .fv .sun { animation: fvup .9s cubic-bezier(.2,.8,.2,1) 3.5s both; }
+  .fv .by { animation: fvup .9s cubic-bezier(.2,.8,.2,1) 3.65s both; }
+}
+@keyframes kvfade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes kvfromL { from { opacity: 0; transform: translate(-90px, -30px) rotate(-14deg); } to { opacity: 1; transform: none; } }
+@keyframes kvfromR { from { opacity: 0; transform: translate(90px, -30px) rotate(14deg); } to { opacity: 1; transform: none; } }
+@keyframes kvfromB { from { opacity: 0; transform: translateY(80px) rotate(6deg); } to { opacity: 1; transform: none; } }
+@keyframes fvup { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes kvpop { from { opacity: 0; transform: scale(.7); } to { opacity: 1; transform: none; } }
+@keyframes kvleft { from { opacity: 0; transform: translateX(-40px); } to { opacity: 1; transform: none; } }
+@keyframes kvdeal { from { opacity: 0; transform: translate(50px, -40px) rotate(16deg); } to { opacity: 1; transform: none; } }
+@keyframes kvdie { from { opacity: 0; transform: translate(30px, -50px) rotate(120deg); } to { opacity: 1; transform: none; } }
+@keyframes kvdrop { from { opacity: 0; transform: translateY(-40px) scale(.8); } to { opacity: 1; transform: none; } }
+@keyframes kvfloat { from { transform: translateY(0) rotate(0); } to { transform: translateY(-5px) rotate(-1.5deg); } }
+@media (prefers-reduced-motion: reduce) { .kv-plane { display: none; } }
+
+/* section rhythm */
+.hd, .cd, .arr, .mf, .pg, .chk-h, .sch { background: none; border: 0; border-radius: 0; box-shadow: none; padding: 0; margin-top: 46px; }
+.hd::before, .arr::before, .mf::before, .pg::before, .chk-h::before, .sch::before {
+  content: ""; display: block; width: 1px; height: 54px; margin: 0 auto 30px; background: linear-gradient(to bottom, rgba(255,70,49,0), var(--acc)); }
+.arr .ah, .pg .ph { flex-direction: column-reverse; align-items: center; gap: 8px; margin-bottom: 26px; }
+.arr h2, .pg h2, .sch h2, .chk-h h2 { font-family: var(--serif); font-weight: 700; font-size: clamp(22px, 6vw, 28px); letter-spacing: .1em; line-height: 1.4; text-align: center; }
+
+/* invitation: name */
+.hd { display: block; text-align: center; padding: 0 !important; border-bottom: 0 !important; }
+.hero .who { justify-content: center; }
+.hero .name { font-family: var(--serif); font-weight: 600; font-size: clamp(30px, 8.6vw, 44px); letter-spacing: .04em; line-height: 1.2; text-align: center; }
+.hero .name .inv { display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 20px; padding-left: .4em; font-family: var(--serif); font-weight: 700; font-size: 18px; line-height: 1.3; letter-spacing: .4em; color: var(--ink); }
+.hero .name .inv::before, .hero .name .inv::after { content: ""; width: 30px; height: 1px; background: var(--gold); }
+.hero .name .inv::after { margin-left: -.4em; }
+.hero .name .dear { color: var(--gold); margin-bottom: 10px; padding-left: .3em; }
+.hd .venue { display: block; text-align: center; margin-top: 22px; padding: 0; border-top: 0; }
+.hd .venue .big { font-size: 30px; line-height: 1; white-space: nowrap; }
+.hd .venue .big br { display: none; }
+.hd .venue .sm { margin-top: 8px; font-family: "Barlow", "Avenir Next", sans-serif; font-weight: 500; font-size: 13px; letter-spacing: .16em; color: var(--body); }
+
+/* countdown */
+.cd { margin-top: 40px; }
+.cd .lbl { text-align: center; font-weight: 500; font-size: 15px; }
+.cd .lbl b { font-weight: 700; }
+.cd .digits { justify-content: center; gap: 6px 10px; flex-wrap: nowrap; margin-top: 4px; }
+.cd .d b { font-size: clamp(40px, 12.4vw, 92px); }
+.cd .d span { font-size: clamp(11px, 3vw, 16px); letter-spacing: .04em; }
+.route { margin-top: 30px; }
+.route .track .end { border-radius: 50%; }
+.flights { grid-template-columns: 1fr; gap: 0; margin-top: 26px; border-bottom: 1px solid var(--hair); }
+.fl, .fl.now { border: 0; border-top: 1px solid var(--hair); border-radius: 0; padding: 16px 0; }
+.deco-cd { position: static; width: 280px; height: 157px; margin: 14px auto 0; transform: rotate(-4deg); }
+.deco-mf { position: static; width: 240px; height: 102px; margin: 16px auto 0; transform: rotate(3deg); }
+.deco-pg { position: static; width: 200px; height: 96px; margin: 10px auto 0; transform: rotate(-5deg); }
+.deco-cd svg, .deco-mf svg, .deco-pg svg { width: 100%; height: 100%; }
+
+/* arrival */
+.arr .steps { grid-template-columns: 1fr; gap: 30px; }
+.arr .st .pic { border-radius: 3px; }
+.arr .st .pic .num { left: 10px; top: 10px; width: 38px; height: 38px; padding: 0; border-radius: 50%; display: grid; place-items: center; color: #fff; font-size: 23px; background: #E62E1B; }
+.arr .st .pic .cap { right: 10px; bottom: 10px; border-radius: 999px; background: rgba(0,0,0,.6); color: #fff; }
+.arr .st h3 { font-size: 18px; margin-top: 16px; }
+.arr .note { background: none; padding: 14px 0 0; border-top: 1px solid var(--hair); }
+
+/* Okada photo: full width, melting into the black */
+.ph-okada { margin: 50px -22px 0 !important; border-radius: 0; box-shadow: none; }
+.ph-okada img { aspect-ratio: 4 / 3; -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 22%, #000 58%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 22%, #000 58%, transparent 100%); }
+.ph-okada .cap { left: 0; right: 0; bottom: 14px; padding: 0; background: none; border-radius: 0; flex-direction: column; align-items: center; gap: 6px; white-space: nowrap; color: #fff; }
+.ph-okada .cap b { font-size: 26px; line-height: 1; letter-spacing: .08em; }
+.ph-okada .cap span { font-size: 10px; letter-spacing: .22em; color: var(--gold); }
+.deco-ph { margin: -10px auto 0; }
+
+/* manifesto */
+.mf .h, .mf .lead, .mf .pull, .mf .kick b { font-family: var(--serif); font-weight: 700; }
+.mf .h { font-size: clamp(20px, 5.9vw, 40px); }
+.mf .h .n { font-weight: 800; }
+.mf .lead { font-size: clamp(15px, 4vw, 20px); }
+.mf .lead span { display: inline-block; }
+.mf .ir { border: 0; padding: 0; margin-top: 24px; }
+.mf .body p { font-weight: 500; }
+.mf .pull { font-size: clamp(16px, 4.5vw, 24px); padding-left: 16px; border-left-width: 2px; }
+.mf .kick { border-top: 0; padding-top: 0; margin-top: 40px; justify-content: center; }
+.mf .kick b { font-size: clamp(22px, 6.4vw, 44px); }
+
+/* program */
+.pg .pre { text-align: center; margin: -8px 0 16px; }
+.pg .prebtn { margin: 0 auto 26px; padding: 10px 22px; background: none; color: var(--ink); border: 1px solid rgba(255,255,255,.45); border-radius: 999px; font-weight: 600; }
+.pg .pv { border-radius: 3px; overflow: hidden; }
+.pg ol { display: block; border-top: 1px solid var(--hair); }
+.pg li { display: grid; grid-template-columns: 50px 1fr; column-gap: 6px; padding: 22px 0 24px; background: none; border-radius: 0; border-bottom: 1px solid var(--hair); }
+.pg li .n { grid-row: 1 / span 3; font-size: 46px; }
+.pg li b { grid-column: 2; margin-top: 2px; font-size: 18px; }
+.pg li small, .pg li p { grid-column: 2; }
+.pg li p { font-size: 14px; }
+.pg .ex { justify-content: center; margin-top: 34px; }
+.pg .ex b { font-family: var(--serif); font-weight: 700; font-size: clamp(18px, 5.1vw, 32px); letter-spacing: .02em; text-wrap: balance; }
+
+/* checklist */
+.chk-h { text-align: center; }
+.chk-h .sub { margin-top: 10px; }
+.intro { display: block; text-align: center; padding: 14px 0 0; border: 0; font-size: 14px; }
+.intro .tag { display: block; margin-top: 12px; }
+.main { grid-template-columns: 1fr; gap: 44px; margin-top: 30px; }
+.main > div:first-child { background: none; padding: 0; box-shadow: none; border-top: 1px solid var(--hair); padding-top: 24px; }
+.sec dd { font-weight: 500; }
+.sec dd .guide { background: none; color: var(--ink); border: 1px solid rgba(255,255,255,.45); border-radius: 999px; padding: 9px 18px; }
+.side { position: static; gap: 44px; }
+.pk { background: none; padding: 0; color: var(--ink); }
+.pk label small { color: var(--mid); }
+.pk input { border: 1.5px solid rgba(255,255,255,.6); border-radius: 50%; width: 22px; height: 22px; }
+.pk input:checked::after { border-color: #fff; left: 6px; top: 2px; }
+.pk label:has(input:checked) span { text-decoration-color: rgba(255,255,255,.5); }
+.pk .reset { border-radius: 999px; padding: 7px 16px; }
+.am { background: none; padding: 0; }
+.am li { font-weight: 500; }
+.am li::before { border-radius: 50%; }
+
+/* schedule */
+.sch h2 { display: flex; flex-direction: column-reverse; align-items: center; gap: 8px; margin-bottom: 26px; }
+.sch h2 small { margin: 0; color: var(--gold); }
+.days { grid-template-columns: 1fr; gap: 34px; }
+.day .dh { background: none; padding: 0; justify-content: flex-start; gap: 12px; font-size: 13px; color: var(--acc); }
+.day .dh span { color: var(--mid); }
+.day .dt { font-size: 19px; margin: 6px 0 10px; }
+.day .it { font-weight: 500; }
+.day .it span { color: var(--gold); }
+.sch .note { text-align: center; margin-top: 22px; }
+.ft { justify-content: center; gap: 18px; border-top: 0; margin-top: 60px; }
+/* theme-v:end */
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="chip" viewBox="0 0 100 100">
@@ -326,15 +503,119 @@ html, body { overflow-x: hidden; max-width: 100%; }
 </svg>
 
 <div class="wrap">
+  <!--fv-->
+  <section class="fv">
+    <div class="fv-art"><svg class="kv" viewBox="0 0 640 736" role="img" aria-label="VERION ゲーミング研修 キービジュアル" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="kvSp"><path transform="translate(188 56) scale(.6) translate(-320 -62)" d="M320 62 C300 128 104 244 104 366 C104 432 156 474 214 474 C254 474 290 454 308 424 C304 484 280 532 236 562 L404 562 C360 532 336 484 332 424 C350 454 386 474 426 474 C484 474 536 432 536 366 C536 244 340 128 320 62Z"/></clipPath><clipPath id="kvHe"><path transform="translate(462 120) scale(.66) translate(-200 -10)" d="M200 360 C60 250 10 170 10 105 C10 45 55 10 105 10 C150 10 185 35 200 70 C215 35 250 10 295 10 C345 10 390 45 390 105 C390 170 340 250 200 360Z"/></clipPath><clipPath id="kvDi"><path transform="translate(185 404) scale(.54) translate(-320 -52)" d="M320 52 Q396 204 522 322 Q396 440 320 592 Q244 440 118 322 Q244 204 320 52Z"/></clipPath><clipPath id="kvCl" transform="translate(452 408) scale(.66) translate(-200 -10)"><circle cx="200" cy="105" r="95"/><circle cx="100" cy="245" r="95"/><circle cx="300" cy="245" r="95"/><circle cx="200" cy="212" r="62"/><path d="M188 250 C186 310 165 360 125 392 L275 392 C235 360 214 310 212 250Z"/></clipPath>
+    <clipPath id="kvS1"><polygon points="0,-104.0 640,-296.0 640,24.0 0,216.0"/></clipPath><clipPath id="kvS2"><polygon points="0,216.0 640,24.0 640,96.0 0,288.0"/></clipPath><clipPath id="kvS3"><polygon points="0,288.0 640,96.0 640,118.0 0,310.0"/></clipPath><clipPath id="kvS4"><polygon points="0,310.0 640,118.0 640,186.0 0,378.0"/></clipPath><clipPath id="kvS5"><polygon points="0,378.0 640,186.0 640,404.0 0,596.0"/></clipPath>
+    <clipPath id="kvH1"><polygon points="0,-104.0 640,-296.0 640,146.0 0,338.0"/></clipPath><clipPath id="kvH2"><polygon points="0,338.0 640,146.0 640,194.0 0,386.0"/></clipPath><clipPath id="kvH3"><polygon points="0,386.0 640,194.0 640,424.0 0,616.0"/></clipPath>
+    <clipPath id="kvD1"><polygon points="0,346.0 640,154.0 640,412.0 0,604.0"/></clipPath><clipPath id="kvD2"><polygon points="0,604.0 640,412.0 640,864.0 0,1056.0"/></clipPath>
+    <clipPath id="kvC1"><polygon points="0,346.0 640,154.0 640,470.0 0,662.0"/></clipPath><clipPath id="kvC2"><polygon points="0,662.0 640,470.0 640,492.0 0,684.0"/></clipPath><clipPath id="kvC3"><polygon points="0,684.0 640,492.0 640,566.0 0,758.0"/></clipPath><clipPath id="kvC4"><polygon points="0,758.0 640,566.0 640,864.0 0,1056.0"/></clipPath>
+    <pattern id="kvDots" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><circle cx="4.5" cy="4.5" r="2.1" fill="#fff" fill-opacity=".55"/></pattern>
+    <pattern id="kvDotsK" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><circle cx="4" cy="4" r="1.7" fill="#0A0A0C" fill-opacity=".35"/></pattern>
+    <filter id="kvSh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#000" flood-opacity=".55"/></filter>
+    <path id="kvSpade" d="M50 8 C50 8 12 42 12 60 a18 18 0 0 0 33 10 c-1 9 -5 15 -12 20 h34 c-7 -5 -11 -11 -12 -20 a18 18 0 0 0 33 -10 C88 42 50 8 50 8z"/>
+    <path id="kvDia" d="M50 6 L88 50 L50 94 L12 50z"/>
+    <g id="kvChip"><circle r="34"/><circle r="27.5" fill="none" stroke="#fff" stroke-width="6" stroke-dasharray="10.8 10.8"/><circle r="18" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.6"/></g>
+  </defs>
+
+  <!-- sun and orbit -->
+  <circle class="kv-sun" cx="108" cy="128" r="84" fill="#E62E1B"/>
+  <text class="kv-tyo" x="70" y="112" text-anchor="middle" font-family="'Barlow Condensed','Avenir Next Condensed',sans-serif" font-weight="800" font-size="22" fill="#fff" letter-spacing="2.4">TYO</text>
+  <path id="kvOrbit" d="M70 84 C190 -2 480 -2 580 88 C630 142 624 222 590 276" fill="none" stroke="#E62E1B" stroke-width="1.8"/>
+  <path d="M96 250 C120 120 300 60 420 70" fill="none" stroke="#F5C63C" stroke-width="1.4"/>
+  <g class="kv-plane"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" fill="#fff" transform="translate(-12 -12) rotate(90 12 12) scale(1.25)"/>
+    <animateMotion dur="9s" repeatCount="indefinite" rotate="auto" keyPoints="0;1" keyTimes="0;1" calcMode="linear"><mpath href="#kvOrbit"/></animateMotion></g>
+
+<g class="kv-ph"><g transform="translate(584 322)" fill="#F5C63C"><polygon points="-6,-25 0,-46 6,-25" transform="rotate(0)"/><polygon points="-6,-25 0,-46 6,-25" transform="rotate(45)"/><polygon points="-6,-25 0,-46 6,-25" transform="rotate(90)"/><polygon points="-6,-25 0,-46 6,-25" transform="rotate(135)"/><polygon points="-6,-25 0,-46 6,-25" transform="rotate(180)"/><polygon points="-6,-25 0,-46 6,-25" transform="rotate(225)"/><polygon points="-6,-25 0,-46 6,-25" transform="rotate(270)"/><polygon points="-6,-25 0,-46 6,-25" transform="rotate(315)"/><circle r="20"/><polygon points="-44.0,-47.5 -42.1,-42.5 -36.9,-42.3 -41.0,-39.0 -39.6,-33.9 -44.0,-36.9 -48.4,-33.9 -47.0,-39.0 -51.1,-42.3 -45.9,-42.5"/><polygon points="40.0,-53.5 41.9,-48.5 47.1,-48.3 43.0,-45.0 44.4,-39.9 40.0,-42.9 35.6,-39.9 37.0,-45.0 32.9,-48.3 38.1,-48.5"/><polygon points="-40.0,42.5 -38.1,47.5 -32.9,47.7 -37.0,51.0 -35.6,56.1 -40.0,53.1 -44.4,56.1 -43.0,51.0 -47.1,47.7 -41.9,47.5"/><text x="2" y="76" text-anchor="middle" font-family="'Barlow Condensed','Avenir Next Condensed',sans-serif" font-weight="800" font-size="22" fill="#fff" letter-spacing="2.4">MNL</text></g></g>
+  <!-- loose paper pieces -->
+  <g class="kv-bits"><polygon points="26,338 98,316 104,338 32,360" fill="#F5C63C"/>
+  <polygon points="16,486 60,472 64,490 20,504" fill="#39B7C8"/>
+  <polygon points="26,696 66,684 70,702 30,714" fill="#E62E1B"/>
+  <polygon points="268,96 296,88 300,104 272,112" fill="#39B7C8"/>
+  <polygon points="598,470 618,452 628,478" fill="#F5C63C"/>
+  <circle cx="40" cy="624" r="7" fill="#F5C63C"/></g>
+
+  <!-- spade, heart, diamond, club: each built from slanted pieces -->
+  <g class="kv-base" fill="#15161A"><g clip-path="url(#kvSp)"><rect width="640" height="736"/></g><g clip-path="url(#kvHe)"><rect width="640" height="736"/></g><g clip-path="url(#kvDi)"><rect width="640" height="736"/></g><g clip-path="url(#kvCl)"><rect width="640" height="736"/></g></g>
+  <g class="kv-b" style="animation-name:kvfromL;animation-delay:0.50s"><g clip-path="url(#kvSp)"><g clip-path="url(#kvS1)"><image href="/assets/kv/sapiens.jpg?v=6" x="90" y="44" width="200" height="190" preserveAspectRatio="xMidYMid slice"/></g></g></g>
+  <g class="kv-b" style="animation-name:kvfromR;animation-delay:0.65s"><g clip-path="url(#kvSp)"><g clip-path="url(#kvS2)"><image href="/assets/kv/okada2.jpg?v=6" x="52" y="112" width="276" height="186" preserveAspectRatio="xMidYMid slice"/></g></g></g>
+  <g class="kv-b" style="animation-name:kvfromL;animation-delay:0.80s"><g clip-path="url(#kvSp)"><g clip-path="url(#kvS3)"><rect x="0" y="0" width="640" height="740" fill="#98117F"/><text x="188" y="248.0" text-anchor="middle" transform="rotate(-16.7 188 243)" font-family="'Barlow Condensed','Avenir Next Condensed',sans-serif" font-weight="800" font-size="14" fill="#fff" letter-spacing="2.2">OKADA MANILA</text></g></g></g>
+  <g class="kv-b" style="animation-name:kvfromR;animation-delay:0.95s"><g clip-path="url(#kvSp)"><g clip-path="url(#kvS4)"><image href="/assets/kv/table.jpg?v=6" x="48" y="200" width="284" height="160" preserveAspectRatio="xMidYMid slice"/></g></g></g>
+  <g class="kv-b" style="animation-name:kvfromB;animation-delay:1.10s"><g clip-path="url(#kvSp)"><g clip-path="url(#kvS5)"><rect x="100" y="280" width="180" height="100" fill="#0B0B0D"/><image href="/assets/kv/curve.jpg?v=6" x="112" y="292" width="152" height="72" preserveAspectRatio="xMidYMid slice"/></g></g></g>
+  <g class="kv-b" style="animation-name:kvfromR;animation-delay:1.25s"><g clip-path="url(#kvHe)"><g clip-path="url(#kvH1)"><image href="/assets/kv/slot.jpg?v=6" x="326" y="104" width="266" height="168" preserveAspectRatio="xMidYMid slice"/></g></g></g>
+  <g class="kv-b" style="animation-name:kvfromL;animation-delay:1.40s"><g clip-path="url(#kvHe)"><g clip-path="url(#kvH2)"><rect x="300" y="140" width="320" height="200" fill="#E62E1B"/><rect x="300" y="140" width="320" height="200" fill="url(#kvDots)"/><text x="462" y="238" text-anchor="middle" transform="rotate(-16.7 462 224)" font-family="'Barlow Condensed','Avenir Next Condensed',sans-serif" font-weight="800" font-size="38" fill="#fff" letter-spacing="1">5000</text></g></g></g>
+  <g class="kv-b" style="animation-name:kvfromB;animation-delay:1.55s"><g clip-path="url(#kvHe)"><g clip-path="url(#kvH3)"><image href="/assets/kv/show.jpg?v=6" x="352" y="216" width="216" height="146" preserveAspectRatio="xMidYMid slice"/></g></g></g>
+  <g class="kv-b" style="animation-name:kvfromL;animation-delay:1.70s"><g clip-path="url(#kvDi)"><g clip-path="url(#kvD1)"><image href="/assets/kv/pool.jpg?v=6" x="66" y="396" width="238" height="204" preserveAspectRatio="xMidYMid slice"/></g></g></g>
+  <g class="kv-b" style="animation-name:kvfromR;animation-delay:1.85s"><g clip-path="url(#kvDi)"><g clip-path="url(#kvD2)"><image href="/assets/kv/room2.jpg?v=6" x="62" y="496" width="246" height="210" preserveAspectRatio="xMidYMid slice"/></g></g></g>
+  <g class="kv-b" style="animation-name:kvfromL;animation-delay:2.00s"><g clip-path="url(#kvCl)"><g clip-path="url(#kvC1)"><image href="/assets/kv/floor.jpg?v=6" x="316" y="396" width="274" height="200" preserveAspectRatio="xMidYMid slice"/></g></g></g>
+  <g class="kv-b" style="animation-name:kvfromR;animation-delay:2.15s"><g clip-path="url(#kvCl)"><g clip-path="url(#kvC2)"><rect x="0" y="0" width="640" height="740" fill="#F5C63C"/><text x="452" y="544.0" text-anchor="middle" transform="rotate(-16.7 452 539)" font-family="'Barlow Condensed','Avenir Next Condensed',sans-serif" font-weight="800" font-size="14" fill="#0A0A0C" letter-spacing="3">BACCARAT</text></g></g></g>
+  <g class="kv-b" style="animation-name:kvfromL;animation-delay:2.30s"><g clip-path="url(#kvCl)"><g clip-path="url(#kvC3)"><image href="/assets/kv/villa.jpg?v=6" x="316" y="508" width="274" height="150" preserveAspectRatio="xMidYMid slice"/></g></g></g>
+  <g class="kv-b" style="animation-name:kvfromB;animation-delay:2.45s"><g clip-path="url(#kvCl)"><g clip-path="url(#kvC4)"><rect x="316" y="560" width="280" height="120" fill="#0B0B0D"/><image href="/assets/kv/gold.jpg?v=6" x="330" y="566" width="250" height="110" preserveAspectRatio="xMidYMid slice"/></g></g></g>
+  <g class="kv-edge" stroke="#fff" stroke-width="2.4"><g clip-path="url(#kvSp)"><line x1="0" y1="216.0" x2="640" y2="24.0"/><line x1="0" y1="288.0" x2="640" y2="96.0"/><line x1="0" y1="310.0" x2="640" y2="118.0"/><line x1="0" y1="378.0" x2="640" y2="186.0"/></g><g clip-path="url(#kvHe)"><line x1="0" y1="338.0" x2="640" y2="146.0"/><line x1="0" y1="386.0" x2="640" y2="194.0"/></g><g clip-path="url(#kvDi)"><line x1="0" y1="604.0" x2="640" y2="412.0"/></g><g clip-path="url(#kvCl)"><line x1="0" y1="662.0" x2="640" y2="470.0"/><line x1="0" y1="684.0" x2="640" y2="492.0"/><line x1="0" y1="758.0" x2="640" y2="566.0"/></g></g>
+
+  <!-- boarding pass -->
+  <g class="kv-pass" filter="url(#kvSh)"><g transform="translate(2 366) rotate(-17) scale(.94)">
+    <rect width="176" height="70" rx="7" fill="#F6F1E4"/>
+    <line x1="128" y1="4" x2="128" y2="66" stroke="#0A0A0C" stroke-opacity=".35" stroke-width="1.4" stroke-dasharray="3 4"/>
+    <text x="12" y="19" font-family="'Barlow','Avenir Next',sans-serif" font-weight="600" font-size="8" letter-spacing="2.2" fill="#E62E1B">BOARDING PASS</text>
+    <text x="12" y="50" font-family="'Barlow Condensed','Avenir Next Condensed',sans-serif" font-weight="800" font-size="30" fill="#0A0A0C">TYO</text>
+    <path d="M58 40 h18 m-6 -5 l6 5 l-6 5" fill="none" stroke="#0A0A0C" stroke-width="2.2"/>
+    <text x="82" y="50" font-family="'Barlow Condensed','Avenir Next Condensed',sans-serif" font-weight="800" font-size="30" fill="#98117F">MNL</text>
+    <g fill="#0A0A0C"><rect x="137" y="12" width="3" height="46"/><rect x="143" y="12" width="1.5" height="46"/><rect x="147" y="12" width="4" height="46"/><rect x="154" y="12" width="1.5" height="46"/><rect x="158" y="12" width="3" height="46"/><rect x="164" y="12" width="1.5" height="46"/></g>
+  </g></g>
+
+  <!-- cards -->
+  <g class="kv-card c1" filter="url(#kvSh)"><g transform="translate(410 12) rotate(-12) scale(.8)">
+    <rect width="96" height="136" rx="9" fill="#F6F1E4"/>
+    <text x="10" y="32" font-family="'Barlow Condensed','Avenir Next Condensed',sans-serif" font-weight="800" font-size="30" fill="#E62E1B">9</text>
+    <use href="#kvDia" transform="translate(9 36) scale(.18)" fill="#E62E1B"/>
+    <g fill="#E62E1B"><use href="#kvDia" transform="translate(30 22) scale(.17)"/><use href="#kvDia" transform="translate(30 48) scale(.17)"/><use href="#kvDia" transform="translate(30 74) scale(.17)"/><use href="#kvDia" transform="translate(30 100) scale(.17)"/><use href="#kvDia" transform="translate(60 22) scale(.17)"/><use href="#kvDia" transform="translate(60 48) scale(.17)"/><use href="#kvDia" transform="translate(60 74) scale(.17)"/><use href="#kvDia" transform="translate(60 100) scale(.17)"/><use href="#kvDia" transform="translate(45 35) scale(.17)"/></g>
+  </g></g>
+  <g class="kv-card c2" filter="url(#kvSh)"><g transform="translate(474 20) rotate(13) scale(.8)">
+    <rect width="100" height="142" rx="9" fill="#F6F1E4"/>
+    <text x="10" y="34" font-family="'Barlow Condensed','Avenir Next Condensed',sans-serif" font-weight="800" font-size="32" fill="#0A0A0C">K</text>
+    <use href="#kvSpade" transform="translate(9 38) scale(.18)" fill="#0A0A0C"/>
+    <use href="#kvSpade" transform="translate(20 46) scale(.62)" fill="#0A0A0C"/>
+  </g></g>
+
+  <!-- die -->
+  <g class="kv-die" filter="url(#kvSh)"><g transform="translate(590 664) rotate(12) scale(.9)">
+    <polygon points="0,-34 30,-17 0,0 -30,-17" fill="#FF5A47"/>
+    <polygon points="-30,-17 0,0 0,34 -30,17" fill="#E62E1B"/>
+    <polygon points="30,-17 0,0 0,34 30,17" fill="#B81E10"/>
+    <g fill="#fff"><ellipse cx="0" cy="-17" rx="4.6" ry="2.7"/>
+      <ellipse cx="-21" cy="-1" rx="2.6" ry="3.6"/><ellipse cx="-9" cy="20" rx="2.6" ry="3.6"/>
+      <ellipse cx="9" cy="7" rx="2.6" ry="3.6"/><ellipse cx="15" cy="15" rx="2.6" ry="3.6"/><ellipse cx="21" cy="2" rx="2.6" ry="3.6"/></g>
+  </g></g>
+
+  <!-- label -->
+  <g class="kv-label" filter="url(#kvSh)"><g transform="translate(338 381) rotate(-4)">
+    <rect x="-118" y="-17" width="236" height="34" fill="#0A0A0C" stroke="#fff" stroke-width="1.6"/>
+    <circle cx="-106" cy="0" r="2.4" fill="#fff"/><circle cx="106" cy="0" r="2.4" fill="#fff"/>
+    <text x="0" y="7.5" text-anchor="middle" font-family="'Barlow','Avenir Next',sans-serif" font-weight="600" font-style="italic" font-size="16.5" letter-spacing="5.6" fill="#fff">GAMING TRAINING</text>
+  </g></g>
+
+  <!-- chips -->
+  <g class="kv-chip k1" filter="url(#kvSh)"><use href="#kvChip" transform="translate(306 664)" fill="#0A0A0C" stroke="#fff" stroke-width="1.2"/></g>
+  <g class="kv-chip k2" filter="url(#kvSh)"><use href="#kvChip" transform="translate(350 690)" fill="#E62E1B"/></g>
+  <g class="kv-chip k3" filter="url(#kvSh)"><use href="#kvChip" transform="translate(272 698) scale(.82)" fill="#98117F"/></g>
+</svg></div>
+    <h1>VERION ゲーミング研修</h1>
+    <span class="sun" aria-hidden="true"></span>
+    <p class="by"><span>Produced by</span><b>VERION JAPAN <i>&amp;</i> VERION TOUR</b></p>
+  </section>
+  <!--/fv-->
   <header class="hd" style="border-bottom-width:1px; padding-bottom:14px">
     <div>
       <div class="hero" style="padding:0">
-        <div class="who"><div class="name"><span class="dear">Dear</span>Mr. Yoji Goto</div></div>
+        <div class="who"><div class="name"><span class="inv">招待状</span><span class="dear">Dear</span>Mr. Yoji Goto</div></div>
       </div>
     </div>
     <div class="venue">
-      <div class="big cond">OKADA<br>MANILA</div>
-      <div class="sm">VERION ゲーミング研修 12.11 FRI — 12.13 SUN</div>
+      <div class="big cond">OKADA <br>MANILA</div>
+      <div class="sm">12.11 FRI — 12.13 SUN</div>
     </div>
   </header>
 
@@ -454,7 +735,7 @@ html, body { overflow-x: hidden; max-width: 100%; }
   </svg></div>
   <section class="mf">
     <h2 class="h"><span class="n">5000</span>年間<br>成長し続けている産業がある</h2>
-    <p class="lead">そして、AI時代では、これまでにないほど成長する。</p>
+    <p class="lead"><span>そして、AI時代では、</span><span>これまでにないほど成長する。</span></p>
     <div class="ir"><b>2030</b><span>大阪 IR 開業予定<small>Osaka Integrated Resort</small></span></div>
     <div class="body">
       <p>メソポタミアの遺跡から、約五千年前のサイコロが出土しています。文字を持つ前から、人は賭けていました。ローマの闘技場でも、江戸の富くじでも。</p>
@@ -530,7 +811,7 @@ html, body { overflow-x: hidden; max-width: 100%; }
   </section>
 
   <div class="chk-h">
-    <h2><span class="vr">VERION</span> ゲーミング研修 出発前チェックリスト</h2>
+    <h2>出発前チェックリスト</h2>
     <div class="sub">出発前に一度お目通しください。持ち物はタップでチェックできます。</div>
   </div>
   <div class="intro" style="border-top:0"><span>最高に濃い三日間を、万全の準備で迎えていただくためのご案内です。出発前に一度お目通しください。</span><span class="tag">Read before departure</span></div>
