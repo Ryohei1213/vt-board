@@ -212,7 +212,7 @@ button{font-family:inherit;color:inherit}
   }
   async function dec(u){return crypto.subtle.decrypt({name:"AES-GCM",iv:u.subarray(0,12)},key,u.subarray(12))}
   async function load(path,size,onp){
-    var r=await fetch(M+"/"+path); if(!r.ok) throw new Error("net");
+    var r=await fetch(/^https:/.test(path)?path:M+"/"+path); if(!r.ok) throw new Error("net");
     if(!onp||!r.body||!r.body.getReader) return dec(new Uint8Array(await r.arrayBuffer()));
     var total=size||+r.headers.get("content-length")||0, rd=r.body.getReader(), parts=[], n=0;
     for(;;){var x=await rd.read(); if(x.done) break; parts.push(x.value); n+=x.value.length; if(total) onp(Math.min(1,n/total));}
@@ -315,7 +315,27 @@ button{font-family:inherit;color:inherit}
   $("ssb").onclick=function(){ showP(0); if(timer) clearInterval(timer); timer=setInterval(function(){showP(cur+1)},3600); };
 
   /* ---- saving ---- */
-  function fname(kind,i){return "verion_"+R+"_"+(kind==="p"?P[i].n+".jpg":"movie_"+V[i].n+".mp4")}
+  function fname(kind,i){return "verion_"+R+"_"+(kind==="p"?P[i].n+"."+(P[i].x||"jpg"):"movie_"+V[i].n+"."+(V[i].o?V[i].ox:"mp4"))}
+  function mime(kind,i){return kind==="v"?(V[i].o&&V[i].ox==="mov"?"video/quicktime":"video/mp4"):P[i].x==="heic"?"image/heic":P[i].x==="png"?"image/png":"image/jpeg"}
+  /* original movie file: kept on a second site in pieces; fetched only when someone saves it */
+  async function origV(i,onp){
+    var v=V[i]; if(!v.o) return new Blob([await load("v/"+v.f+".bin",v.sz,onp)],{type:"video/mp4"});
+    var bufs=[], done=0;
+    for(var k=0;k<v.o.length;k++){
+      var before=done, part=await load(MAN.ob+"/"+v.o[k]+".bin",0,function(r){ if(onp) onp(Math.min(1,(before+r*(v.oz/v.o.length))/v.oz)); });
+      bufs.push(part); done+=part.byteLength;
+    }
+    return new Blob(bufs,{type:mime("v",i)});
+  }
+  var ovc={i:-1,blob:null};
+  /* the page shows a lighter copy; saving always fetches the original file */
+  var oc=new Map();
+  function orig(i){
+    if(oc.has(i)) return oc.get(i);
+    var p=load("p/"+(P[i].o||P[i].f)+".bin").then(function(buf){return new Blob([buf],{type:mime("p",i)})});
+    p.catch(function(){oc.delete(i)}); oc.set(i,p); if(oc.size>3) oc.delete(oc.keys().next().value);
+    return p;
+  }
   function dl(blob,name){var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},4000)}
   function canShare(files){try{return coarse&&navigator.canShare&&navigator.canShare({files:files})}catch(e){return false}}
   async function save(blob,name,type){
@@ -323,9 +343,32 @@ button{font-family:inherit;color:inherit}
     if(canShare([f])){ try{await navigator.share({files:[f]});return}catch(e){ if(e&&e.name==="AbortError") return; } }
     dl(blob,name);
   }
-  $("lbs").onclick=function(){
-    if(mode==="p"){var e=fc.get(cur); if(e&&e.blob) save(e.blob,fname("p",cur),"image/jpeg");}
-    else if(vblob) save(vblob,fname("v",cur),"video/mp4");
+  var saving=false;
+  $("lbs").onclick=async function(){
+    if(mode!=="p"){
+      if(!V[cur].o){ if(vblob) save(vblob,fname("v",cur),"video/mp4"); return; }
+      if(saving) return; saving=true; var j=cur;
+      try{
+        if(ovc.i!==j){ ovc={i:-1,blob:null}; $("lbsl").textContent="準備中… 0%"; var bl=await origV(j,function(r){ if(j===cur&&mode==="v") $("lbsl").textContent="準備中… "+Math.round(r*100)+"%"; }); ovc={i:j,blob:bl}; }
+        if(j!==cur||mode!=="v"){saving=false;return}
+        $("lbsl").textContent="保存";
+        var vf=new File([ovc.blob],fname("v",j),{type:ovc.blob.type});
+        if(canShare([vf])){ try{await navigator.share({files:[vf]})}catch(e){ if(e&&e.name==="NotAllowedError") $("lbsl").textContent="もう一度押して保存"; else if(!(e&&e.name==="AbortError")) dl(ovc.blob,fname("v",j)); } }
+        else dl(ovc.blob,fname("v",j));
+      }catch(e){ $("lbsl").textContent="保存できませんでした"; }
+      saving=false; return;
+    }
+    if(saving) return; saving=true; var i=cur; $("lbsl").textContent="準備中…";
+    try{
+      var blob=await orig(i); if(i!==cur||mode!=="p"){saving=false;return}
+      $("lbsl").textContent="保存";
+      var f=new File([blob],fname("p",i),{type:blob.type});
+      if(canShare([f])){
+        // phones only open the share sheet right after a tap: if the download took too long, ask for one more tap (the file is ready by then)
+        try{await navigator.share({files:[f]})}catch(e){ if(e&&e.name==="NotAllowedError") $("lbsl").textContent="もう一度押して保存"; else if(!(e&&e.name==="AbortError")) dl(blob,fname("p",i)); }
+      } else dl(blob,fname("p",i));
+    }catch(e){ $("lbsl").textContent="保存できませんでした"; }
+    saving=false;
   };
 
   /* ---- bulk save: share sheet on phones, ZIP on computers ---- */
@@ -343,35 +386,57 @@ button{font-family:inherit;color:inherit}
     var e=new DataView(new ArrayBuffer(22)); e.setUint32(0,0x06054b50,true); e.setUint16(8,files.length,true); e.setUint16(10,files.length,true); e.setUint32(12,cds,true); e.setUint32(16,off,true);
     return new Blob(parts.concat(cd,[e.buffer]),{type:"application/zip"});
   }
-  var ready=null, busy=false;
+  var ready=null, busy=false, gen=0;
   function sheet(on){ $("sh").classList.toggle("on",on); if(on) resetSheet(); }
-  function resetSheet(){
-    ready=null; busy=false; $("spg").style.display="none"; $("sst").textContent="";
-    $("shp").textContent=coarse?"写真をまとめて端末に保存します。動画は1本ずつ開いて「保存」を押してください。":"ZIP ファイルにまとめてダウンロードします。";
-    $("sp").disabled=false; $("sp").innerHTML="写真 "+P.length+" 枚を保存<small>約 "+MAN.pmb+" MB</small>";
-    $("sv").disabled=false; $("sv").innerHTML="動画 "+V.length+" 本を保存<small>約 "+MAN.vmb+" MB・Wi-Fi 推奨</small>"; $("sv").classList.toggle("hide",coarse);
+  function labels(){
+    $("sp").disabled=false; $("sp").innerHTML="写真 "+P.length+" 枚を保存<small>元の画質・約 "+MAN.pmb+" MB・Wi-Fi 推奨</small>";
+    $("sv").disabled=false; $("sv").innerHTML="動画 "+V.length+" 本を保存<small>元の画質・約 "+MAN.vmb+" MB・Wi-Fi 推奨</small>"; $("sv").classList.toggle("hide",coarse);
   }
-  async function gather(kind){
+  function resetSheet(){
+    gen++; ready=null; busy=false; $("spg").style.display="none"; $("sst").textContent="";
+    $("shp").textContent=coarse?"写真をまとめて端末に保存します。動画は1本ずつ開いて「保存」を押してください。":"ZIP ファイルにまとめてダウンロードします。";
+    labels();
+  }
+  /* big sets are saved in parts, so a phone never has to hold everything in memory at once */
+  function plan(kind){
+    var L=kind==="p"?P:V, maxN=coarse?20:9999, maxB=(coarse?70:230)*1048576, out=[], from=0, n=0, b=0;
+    for(var i=0;i<L.length;i++){ var z=kind==="p"?(L[i].os||3e6):(L[i].os||L[i].sz); if(n&&(n>=maxN||b+z>maxB)){out.push([from,i]);from=i;n=0;b=0} n++; b+=z; }
+    out.push([from,L.length]); return out;
+  }
+  function zname(kind,k,n){return "verion_"+R+(kind==="p"?"_photos":"_movies")+(n>1?"_"+(k+1):"")+".zip"}
+  async function gather(kind,from,to){
     var L=kind==="p"?P:V, out=[]; $("spg").style.display="block";
-    for(var i=0;i<L.length;i++){
+    for(var i=from;i<to;i++){
       $("sst").textContent="準備しています… "+(i+1)+" / "+L.length; $("spb").style.width=Math.round(i/L.length*100)+"%";
-      var buf=await load((kind==="p"?"p/":"v/")+L[i].f+".bin");
-      out.push({name:fname(kind,i),data:new Uint8Array(buf)});
+      var buf=kind==="p"?await load("p/"+(L[i].o||L[i].f)+".bin"):await (await origV(i)).arrayBuffer();
+      out.push({name:fname(kind,i),type:mime(kind,i),data:new Uint8Array(buf)});
     }
-    $("spb").style.width="100%"; return out;
+    $("spb").style.width=Math.round(to/L.length*100)+"%"; return out;
+  }
+  async function run(kind,btn,k){
+    var g=gen, parts=plan(kind), shared=false; busy=true; $("sp").disabled=true; $("sv").disabled=true;
+    try{
+      for(;k<parts.length;k++){
+        var raw=await gather(kind,parts[k][0],parts[k][1]); if(g!==gen) return;
+        if(kind==="p"){
+          var files=raw.map(function(f){return new File([f.data],f.name,{type:f.type})});
+          if(canShare(files)){ ready={kind:kind,files:files,raw:raw,k:k,n:parts.length}; btn.disabled=false; btn.innerHTML="準備ができました。ここを押して保存"+(parts.length>1?"（"+(k+1)+" / "+parts.length+"）":"")+"<small>「"+files.length+" 枚の画像を保存」を選んでください</small>"; $("sst").textContent=""; return; }
+        }
+        $("sst").textContent="ZIP を作っています…"; dl(zip(raw),zname(kind,k,parts.length)); raw=null;
+        if(k<parts.length-1) await new Promise(function(r){setTimeout(r,1500)});
+      }
+      $("sst").textContent=btn.dataset.shared?"保存できました。":"ダウンロードを始めました。"+(parts.length>1?"（"+parts.length+" 個の ZIP に分かれます）":"");
+    }catch(e){ if(g===gen) $("sst").textContent="途中で止まりました。電波の良い場所でもう一度お試しください。"; }
+    if(g===gen){ busy=false; delete btn.dataset.shared; labels(); }
   }
   async function bulk(kind,btn){
-    if(ready&&ready.kind===kind){ try{await navigator.share({files:ready.files}); $("sst").textContent="保存できました。";}catch(e){ if(!(e&&e.name==="AbortError")){ $("sst").textContent="ZIP で保存します。"; dl(zip(ready.raw),"verion_"+R+"_photos.zip"); } } return; }
-    if(busy) return; busy=true; $("sp").disabled=true; $("sv").disabled=true;
-    try{
-      var raw=await gather(kind);
-      if(kind==="p"){
-        var files=raw.map(function(f){return new File([f.data],f.name,{type:"image/jpeg"})});
-        if(canShare(files)){ ready={kind:kind,files:files,raw:raw}; btn.disabled=false; btn.innerHTML="準備ができました。ここを押して保存<small>「"+P.length+" 枚の画像を保存」を選んでください</small>"; $("sst").textContent=""; busy=false; return; }
-      }
-      $("sst").textContent="ZIP を作っています…"; dl(zip(raw),"verion_"+R+(kind==="p"?"_photos.zip":"_movies.zip")); $("sst").textContent="ダウンロードを始めました。";
-    }catch(e){ $("sst").textContent="途中で止まりました。電波の良い場所でもう一度お試しください。"; }
-    busy=false; $("sp").disabled=false; $("sv").disabled=false;
+    if(ready){
+      if(ready.kind!==kind) return; var r=ready;
+      try{ await navigator.share({files:r.files}); btn.dataset.shared="1"; }
+      catch(e){ if(e&&e.name==="AbortError") return; $("sst").textContent="ZIP で保存します。"; dl(zip(r.raw),zname(kind,r.k,r.n)); }
+      ready=null; btn.disabled=true; run(kind,btn,r.k+1); return;
+    }
+    if(busy) return; run(kind,btn,0);
   }
   $("dlb").onclick=function(){sheet(true)}; $("shc").onclick=function(){sheet(false)};
   $("sh").addEventListener("click",function(e){ if(e.target===this) sheet(false); });
