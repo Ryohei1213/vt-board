@@ -245,8 +245,6 @@ button{font-family:inherit;color:inherit}
   });
   (async function(){                                  // returning visitor on the same device
     if(!window.crypto||!crypto.subtle) return;
-    var hk=(location.hash.match(/[#&]k=([A-Za-z0-9_-]{40,})/)||[])[1];
-    if(hk){ try{ var rk=b64(hk.replace(/-/g,"+").replace(/_/g,"/")); await kmeta(); await open(rk); lsSet(tob64(rk)); start(false); return; }catch(e){ key=null; } }
     var s=lsGet(); if(!s) return;
     try{await kmeta(); await open(b64(s)); start(false);}catch(e){ if(!(e&&e.message==="net")) lsSet(null); key=null; }
   })();
