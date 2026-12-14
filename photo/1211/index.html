@@ -154,7 +154,7 @@ button{font-family:inherit;color:inherit}
   <div class="bar" id="bar">
     <div class="nm"><span class="n1">VERION Gaming Training</span><small id="cnt"></small></div>
     <div class="acts">
-      <button class="ic" id="bgm" type="button" aria-pressed="false" aria-label="音楽"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg><span class="lb1" id="bgml">音楽</span></button>
+      <button class="ic hide" id="bgm" type="button" aria-pressed="false" aria-label="音楽"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg><span class="lb1" id="bgml">音楽</span></button>
       <button class="ic" id="ssb" type="button" aria-label="スライドショー"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M7 5l12 7-12 7z"/></svg><span class="lb1">スライドショー</span></button>
       <button class="ic on" id="dlb" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg><span>まとめて保存</span></button>
     </div>
@@ -167,7 +167,7 @@ button{font-family:inherit;color:inherit}
   </main>
   <footer class="foot">
     <div class="en">VERION TOUR</div>
-    <p>写真・動画はタップで開き、右上の「保存」で端末に保存できます。<br>このページの写真・動画は、参加者のみなさまだけでお楽しみください。</p>
+    <p>このページは音楽が流れます。写真・動画はタップで開き、右上の「保存」で端末に保存できます。<br>このページの写真・動画は、参加者のみなさまだけでお楽しみください。</p>
     <button type="button" id="out">この端末でパスワードを忘れる</button>
   </footer>
 </div>
@@ -382,9 +382,12 @@ button{font-family:inherit;color:inherit}
   var bgmUrl=null;
   async function bgmSrc(){ if(!bgmUrl) bgmUrl=URL.createObjectURL(new Blob([await load("a.bin")],{type:"audio/mp4"})); return bgmUrl; }
   async function play(){ if(!au){au=new Audio();au.loop=true;au.volume=.55} var u=await bgmSrc(); if(au.src!==u) au.src=u; try{await au.play()}catch(e){ $("bgm").classList.add("hint"); } ui(); }
-  function startBgm(fromTap){ if(!MAN.bgm){$("bgm").classList.add("hide");return} if(fromTap) play(); else $("bgm").classList.add("hint"); }
+  var EV=["pointerdown","touchend","click","keydown"];
+  function kick(){ if(ducked||!bgmUrl) return; if(!au){au=new Audio();au.loop=true;au.volume=.55} if(au.src!==bgmUrl) au.src=bgmUrl; var p=au.play(); if(p&&p.then) p.then(function(){EV.forEach(function(t){document.removeEventListener(t,kick,true)})},function(){}); }
+  // browsers only let sound start from a tap: try at once, and otherwise start on the visitor's first touch
+  function startBgm(fromTap){ if(!MAN.bgm) return; bgmSrc().then(function(){ return play(); }).then(function(){ if(!au||au.paused||au.src!==bgmUrl) EV.forEach(function(t){document.addEventListener(t,kick,true)}); }).catch(function(){}); }
   $("bgm").onclick=function(){ if(au&&!au.paused&&au.src.indexOf("blob:")===0){want=false;au.pause();ui()} else {want=true;primeAudio();play()} };
-  function duck(on){ ducked=on; if(!au) return; if(on){ if(!au.paused) au.pause(); ui(); } else if(want&&au.src.indexOf("blob:")===0){ var p=au.play(); if(p&&p.catch) p.catch(function(){}); setTimeout(ui,200); } }
+  function duck(on){ ducked=on; if(!au) return; if(on){ if(!au.paused) au.pause(); } else if(au.src.indexOf("blob:")===0){ var p=au.play(); if(p&&p.catch) p.catch(function(){}); } }
   document.addEventListener("visibilitychange",function(){ if(!au) return; if(document.hidden){au.pause()} else if(want&&!ducked&&au.src.indexOf("blob:")===0){var p=au.play(); if(p&&p.catch)p.catch(function(){})} setTimeout(ui,200); });
 })();
 </script>
